@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Đơn hàng của bạn – QCMH</title>
+  <meta name="description" content="Xem lại và tra cứu đơn hàng đã đặt tại QCMH theo mã đơn hoặc số điện thoại.">
+  <meta name="theme-color" content="#8c0c26">
+  <link rel="icon" type="image/png" href="../img/logo/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/support-chat-u215.css">
+  <link rel="stylesheet" href="../css/language-picker.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main id="main" tabindex="-1">
+    <nav class="crumbs wrap" aria-label="Đường dẫn"><ol><li><a href="index.html">Trang chủ</a></li><li aria-current="page">Đơn hàng</li></ol></nav>
+
+    <header class="page-head wrap">
+      <h1>Đơn hàng của bạn</h1>
+      <p>Xem lại các đơn đã đặt, hoặc tìm theo mã đơn và số điện thoại.</p>
+    </header>
+
+    <div class="wrap stack">
+      <p class="note note--ok" id="order-note" hidden></p>
+
+      <div class="toolbar" id="order-tools" hidden>
+        <form class="lookup lookup--grow" id="order-search" role="search">
+          <div class="field">
+            <label for="order-q">Tìm đơn hàng</label>
+            <input id="order-q" name="q" type="search" autocomplete="off" spellcheck="false" placeholder="Mã đơn hoặc số điện thoại, ví dụ MX261113-AB12…">
+          </div>
+        </form>
+        <p class="toolbar__count" id="order-count" aria-live="polite"></p>
+        <button class="btn btn--line" type="button" id="order-clear">Xoá lịch sử đơn hàng</button>
+      </div>
+
+      <div id="order-list"></div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/pages/orders.js"></script>
+  <script src="../js/translations.js"></script>
+  <script src="../js/i18n.js"></script>
+  <script src="../js/language-picker.js"></script>
+  <script src="../js/components/support-chat-u215.js"></script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Liên hệ – QCMH</title>
+  <meta name="description" content="Liên hệ QCMH: hotline, email, hệ thống showroom và câu hỏi thường gặp về giao hàng, trả góp, đổi trả.">
+  <meta name="theme-color" content="#8c0c26">
+  <link rel="icon" type="image/png" href="../img/logo/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/support-chat-u215.css">
+  <link rel="stylesheet" href="../css/language-picker.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main id="main" tabindex="-1">
+    <nav class="crumbs wrap" aria-label="Đường dẫn"><ol><li><a href="index.html">Trang chủ</a></li><li aria-current="page">Liên hệ</li></ol></nav>
+
+    <header class="page-head wrap">
+      <h1>Liên hệ</h1>
+      <p>Hỏi về sản phẩm, đơn hàng hay bảo hành. QCMH phản hồi trong 24 giờ làm việc.</p>
+    </header>
+
+    <div class="wrap contact">
+      <section class="box" aria-labelledby="cf-title">
+        <div class="box__body">
+          <h2 class="legend" id="cf-title">Gửi tin nhắn cho QCMH</h2>
+          <p class="note note--ok" id="contact-done" tabindex="-1" hidden></p>
+          <form class="form-grid form-grid--2" id="contact-form" novalidate>
+            <div class="field">
+              <label for="cf-name">Họ và tên</label>
+              <input id="cf-name" name="name" type="text" autocomplete="name" required aria-describedby="err-cf-name" placeholder="Ví dụ: Trần Thị Bình…">
+              <p class="field__err" id="err-cf-name" data-err="name"></p>
+            </div>
+            <div class="field">
+              <label for="cf-phone">Số điện thoại</label>
+              <input id="cf-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required aria-describedby="err-cf-phone" placeholder="Ví dụ: 0912 345 678…">
+              <p class="field__err" id="err-cf-phone" data-err="phone"></p>
+            </div>
+            <div class="field">
+              <label for="cf-email">Email <span class="hint">(không bắt buộc)</span></label>
+              <input id="cf-email" name="email" type="email" inputmode="email" autocomplete="email" spellcheck="false" aria-describedby="err-cf-email" placeholder="ban@example.com…">
+              <p class="field__err" id="err-cf-email" data-err="email"></p>
+            </div>
+            <div class="field">
+              <label for="cf-topic">Nội dung cần hỗ trợ</label>
+              <select id="cf-topic" name="topic" autocomplete="off" required aria-describedby="err-cf-topic">
+                <option value="">Chọn nội dung</option>
+                <option>Tư vấn mua hàng</option>
+                <option>Tình trạng đơn hàng</option>
+                <option>Bảo hành, đổi trả</option>
+                <option>Mua số lượng lớn</option>
+                <option>Nội dung khác</option>
+              </select>
+              <p class="field__err" id="err-cf-topic" data-err="topic"></p>
+            </div>
+            <div class="field span-2">
+              <label for="cf-order">Mã đơn hàng <span class="hint">(nếu có)</span></label>
+              <input id="cf-order" name="order" type="text" autocomplete="off" spellcheck="false" placeholder="Ví dụ: MX261113-AB12…">
+            </div>
+            <div class="field span-2">
+              <label for="cf-message">Tin nhắn</label>
+              <textarea id="cf-message" name="message" autocomplete="off" maxlength="1500" required aria-describedby="err-cf-message" placeholder="Bạn cần hỗ trợ điều gì? Càng cụ thể càng được trả lời nhanh…"></textarea>
+              <p class="field__err" id="err-cf-message" data-err="message"></p>
+            </div>
+            <div class="span-2"><button class="btn btn--gold btn--lg" type="submit">Gửi tin nhắn</button></div>
+          </form>
+        </div>
+      </section>
+
+      <div class="stack">
+        <section class="box" aria-labelledby="ci-title">
+          <div class="box__body">
+            <h2 class="legend" id="ci-title">Liên hệ trực tiếp</h2>
+            <ul class="infolist" id="contact-info"></ul>
+          </div>
+        </section>
+        <figure class="mapbox">
+          <svg viewBox="0 0 480 220" role="img" aria-label="Bản đồ minh hoạ vị trí showroom">
+            <rect width="480" height="220" fill="#e3eae6"/>
+            <path d="M0 150c80-30 140 20 220-10s160-50 260-20v100H0z" fill="#c9dcd4"/>
+            <g stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round"><path d="M-10 60h500M120-10v240M330-10v240M-10 120l500-70"/></g>
+            <g fill="#d3ddd8"><rect x="140" y="14" width="80" height="34" rx="3"/><rect x="232" y="14" width="84" height="26" rx="3"/><rect x="20" y="76" width="86" height="30" rx="3"/><rect x="350" y="80" width="100" height="40" rx="3"/><rect x="140" y="130" width="70" height="40" rx="3"/></g>
+            <path d="M250 62c-17 0-30 13-30 30 0 22 30 50 30 50s30-28 30-50c0-17-13-30-30-30z" fill="#0b4d3b"/>
+            <circle cx="250" cy="92" r="11" fill="#edb73c"/>
+          </svg>
+          <figcaption>Bản đồ minh hoạ. Thay bằng bản đồ nhúng khi có địa chỉ thật.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <section class="sec wrap" id="showroom" aria-labelledby="shop-title">
+      <div class="sec__head"><h2 class="sec__title" id="shop-title">Hệ thống showroom</h2></div>
+      <div class="shops" id="shop-list"></div>
+    </section>
+
+    <section class="sec wrap" id="faq" aria-labelledby="faq-title">
+      <div class="sec__head"><h2 class="sec__title" id="faq-title">Câu hỏi thường gặp</h2></div>
+      <div class="faq" id="faq-list"></div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/pages/pages.js"></script>
+  <script src="../js/translations.js"></script>
+  <script src="../js/i18n.js"></script>
+  <script src="../js/language-picker.js"></script>
+  <script src="../js/components/support-chat-u215.js"></script>
+</body>
+</html>

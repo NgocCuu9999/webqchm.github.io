@@ -1,0 +1,17 @@
+HƯỚNG DẪN ĐẶT ẢNH CHO WEBSITE MẠCH XANH
+========================================
+
+1. Mở file DANH-SACH-ANH.csv (bằng Excel) để xem tên file của từng sản phẩm.
+2. Tìm ảnh, đổi tên ĐÚNG như cột "Tên file ảnh" (chữ thường, không dấu, giữ nguyên dấu gạch ngang).
+3. Chép vào thư mục ghi ở cột "Đặt vào thư mục":
+     - Ảnh sản phẩm  -> img/san-pham/   ví dụ img/san-pham/cpu-r7-9800x3d.jpg
+     - Ảnh banner    -> img/banner/     ví dụ img/banner/banner-1-card-man-hinh.jpg
+4. Mở lại trang web (F5). Ảnh tự hiện, không cần sửa code.
+
+Đuôi file: web thử lần lượt .jpg, .png, .webp. Ảnh .png hay .webp chỉ cần giữ đúng phần tên trước dấu chấm.
+Sản phẩm nào chưa có ảnh thì web tự dùng hình vẽ như cũ.
+
+Gợi ý chọn ảnh:
+  - Ảnh sản phẩm: nền trắng hoặc trong suốt (.png), ảnh vuông khoảng 600 x 600 px, dưới 200 KB.
+  - Ảnh banner: nền trong suốt (.png) hợp nhất, vì ảnh nằm trên nền màu của banner.
+  - Nên lấy ảnh từ trang chính hãng (ASUS, MSI, Corsair…) và ghi nguồn nếu thầy cô yêu cầu.

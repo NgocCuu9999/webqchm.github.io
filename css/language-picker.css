@@ -1,0 +1,110 @@
+.u448 {
+  --ux-surface: var(--surface);
+  --ux-surface-2: var(--tile);
+  --ux-ink: var(--ink);
+  --ux-ink-3: var(--ink-3);
+  --ux-line: var(--line);
+  --ux-line-2: var(--line-2);
+  --ux-accent: var(--navc-deep);
+  --ux-shadow: rgba(40, 30, 80, .14);
+  --ux-shadow-strong: rgba(40, 30, 80, .3);
+  --ux-ease: cubic-bezier(.2, .8, .2, 1);
+  --ux-spring: cubic-bezier(.34, 1.45, .64, 1);
+  /* Nút nằm trên thanh topbar đỏ đậm (--navc-deep) ở cả hai chế độ sáng/tối,
+     nên màu nút cố định theo nền đỏ đó; chỉ khung danh sách đổi theo chế độ. */
+  --u448-on-bar: #fff;
+  --u448-on-bar-2: #f6d9df;
+  --u448-bar-fill: rgba(255, 255, 255, .12);
+  --u448-bar-fill-hover: rgba(255, 255, 255, .2);
+  --u448-bar-line: rgba(255, 255, 255, .32);
+  --u448-bar-line-hover: rgba(255, 255, 255, .6);
+  --u448-globe: var(--gold);
+  position: relative;
+  z-index: 51;
+  flex: none;
+  padding-block: 2px;
+  color-scheme: light;
+}
+
+.u448[data-dark] {
+  color-scheme: dark;
+  --ux-surface: #13141c;
+  --ux-surface-2: #1a1b25;
+  --ux-ink: #f4f0e8;
+  --ux-ink-3: #b5afb9;
+  --ux-line: rgba(255, 255, 255, .08);
+  --ux-line-2: rgba(255, 255, 255, .16);
+  --ux-accent: #ff9bb0;
+  --ux-shadow: rgba(0, 0, 0, .45);
+  --ux-shadow-strong: rgba(0, 0, 0, .72);
+}
+
+.u448 .u448-b {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 30px;
+  padding: 0 11px 0 9px;
+  border: 0;
+  border-radius: 15px;
+  background: var(--u448-bar-fill);
+  color: var(--u448-on-bar);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: inset 0 0 0 1px var(--u448-bar-line);
+  transition: background .2s, box-shadow .2s, transform .4s var(--ux-spring);
+}
+/* Vùng bấm vẫn cao 44px dù nút chỉ cao 30px */
+.u448 .u448-b::after { content: ""; position: absolute; inset: -7px 0; }
+.u448 .u448-b:hover, .u448 .u448-b[aria-expanded="true"] { background: var(--u448-bar-fill-hover); box-shadow: inset 0 0 0 1px var(--u448-bar-line-hover); }
+.u448 .u448-b:active { transform: scale(.96); }
+.u448 .u448-b:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.u448 .u448-g { width: 18px; height: 18px; flex: none; color: var(--u448-globe); }
+.u448 .u448-g svg { width: 100%; height: 100%; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+.u448 .is-spin .mer { animation: u448-roll .9s cubic-bezier(.3, .7, .2, 1); }
+.u448 .is-spin svg { animation: u448-tilt .9s var(--ux-spring); }
+@keyframes u448-roll { from { transform: translateX(-16px); } }
+@keyframes u448-tilt { 30% { transform: rotate(-24deg) scale(1.12); } }
+
+.u448 .u448-lb { display: grid; grid-template-columns: minmax(0, 1fr); overflow-x: clip; transition: width .45s var(--ux-spring); }
+.u448 .u448-lb span { grid-area: 1/1; justify-self: start; width: max-content; white-space: nowrap; transition: opacity .2s, transform .4s var(--ux-spring), filter .2s; }
+.u448 .is-out { opacity: 0; transform: translateY(-10px); filter: blur(2px); }
+.u448 .is-in { animation: u448-in .45s var(--ux-spring); }
+@keyframes u448-in { from { opacity: 0; transform: translateY(10px); filter: blur(2px); } }
+.u448 .u448-cv { width: 12px; height: 12px; flex: none; fill: none; stroke: var(--u448-on-bar-2); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform .4s var(--ux-spring); }
+.u448 [aria-expanded="true"] .u448-cv { transform: rotate(180deg); }
+
+.u448 .u448-p {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  width: min(212px, calc(100vw - 32px));
+  margin: 0;
+  padding: 6px;
+  border-radius: 16px;
+  background: var(--ux-surface);
+  box-shadow: inset 0 0 0 1px var(--ux-line), 0 22px 44px -18px var(--ux-shadow-strong), 0 4px 12px -6px var(--ux-shadow);
+  transform-origin: calc(100% - 52px) -24px;
+  transform: scale(.3) translateY(-8px);
+  opacity: 0;
+  visibility: hidden;
+  outline: none;
+  transition: transform .25s var(--ux-ease), opacity .18s, visibility 0s .25s;
+}
+.u448.is-open .u448-p { transform: none; opacity: 1; visibility: visible; transition: transform .55s var(--ux-spring), opacity .15s, visibility 0s; }
+.u448 .u448-o { display: flex; align-items: center; gap: 10px; height: 38px; padding: 0 10px; border-radius: 10px; font-size: 14px; color: var(--ux-ink); cursor: pointer; opacity: 0; transform: translateY(-6px); transition: background .15s, opacity .15s, transform .35s var(--ux-spring); }
+.u448.is-open .u448-o { opacity: 1; transform: none; transition-delay: 0s, calc(60ms + var(--i) * 30ms), calc(60ms + var(--i) * 30ms); }
+.u448 .u448-o:hover, .u448 .is-act { background: var(--ux-surface-2); }
+.u448 .u448-p:focus-visible .is-act { outline: 2px solid var(--ux-accent); outline-offset: -2px; }
+.u448 .u448-o span { flex: 1; }
+.u448 .u448-o em { font-style: normal; font-size: 11px; font-weight: 600; letter-spacing: .04em; color: var(--ux-ink-3); }
+.u448 .u448-o svg { width: 16px; height: 16px; fill: none; stroke: var(--ux-accent); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; opacity: 0; transform: scale(.4); transition: opacity .2s, transform .35s var(--ux-spring); }
+.u448 [aria-selected="true"] { font-weight: 600; }
+.u448 [aria-selected="true"] svg { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .u448 *, .u448.is-open * { animation: none !important; transition: none !important; }
+}

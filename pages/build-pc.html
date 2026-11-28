@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Build PC – QCMH</title>
+  <meta name="description" content="Tự dựng cấu hình máy tính: chọn CPU, mainboard, RAM, card màn hình… Web kiểm tra socket, chuẩn RAM và công suất nguồn.">
+  <meta name="theme-color" content="#8c0c26">
+  <link rel="icon" type="image/png" href="../img/logo/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/support-chat-u215.css">
+  <link rel="stylesheet" href="../css/language-picker.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main id="main" tabindex="-1">
+    <nav class="crumbs wrap" aria-label="Đường dẫn"><ol><li><a href="index.html">Trang chủ</a></li><li aria-current="page">Build PC</li></ol></nav>
+
+    <header class="page-head wrap">
+      <h1>Build PC</h1>
+      <p>Chọn từng linh kiện. Web kiểm tra socket, chuẩn RAM và công suất nguồn, rồi báo ngay nếu có món không hợp nhau.</p>
+    </header>
+
+    <div class="wrap split">
+      <section class="box" aria-labelledby="build-count">
+        <div class="box__head"><h2 id="build-count"></h2></div>
+        <ul id="slots"></ul>
+      </section>
+
+      <aside class="summary box" aria-labelledby="build-sum-title">
+        <div class="box__head"><h2 id="build-sum-title">Cấu hình của bạn</h2></div>
+        <div class="box__body stack">
+          <dl class="sum"><div class="sum__total sum__total--plain"><dt>Tổng tiền linh kiện</dt><dd id="build-total"></dd></div></dl>
+          <div>
+            <p class="watt-text" id="watt-text"></p>
+            <div class="meter" id="watt-meter" aria-hidden="true"><i></i></div>
+          </div>
+          <ul class="checks" id="build-checks" aria-live="polite"></ul>
+          <p class="note note--err" id="build-warn" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-info"/></svg><span>Cấu hình còn chỗ chưa tương thích. Sửa các dòng báo đỏ trước khi đặt hàng.</span></p>
+          <div class="stack stack--tight">
+            <button class="btn btn--gold btn--lg btn--block" type="button" id="build-add"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-cart"/></svg>Thêm cả cấu hình vào giỏ</button>
+            <button class="btn btn--line btn--block" type="button" id="build-share"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg>Sao chép link cấu hình</button>
+            <button class="btn btn--line btn--block" type="button" id="build-reset"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-trash"/></svg>Xoá cấu hình</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <dialog class="modal modal--wide" id="picker" aria-labelledby="picker-title">
+      <div class="modal__head">
+        <h2 class="modal__title" id="picker-title"></h2>
+        <button class="iconbtn" type="button" data-close-dialog aria-label="Đóng hộp chọn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button>
+      </div>
+      <div class="modal__list" id="picker-list"></div>
+    </dialog>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/pages/build.js"></script>
+  <script src="../js/translations.js"></script>
+  <script src="../js/i18n.js"></script>
+  <script src="../js/language-picker.js"></script>
+  <script src="../js/components/support-chat-u215.js"></script>
+</body>
+</html>

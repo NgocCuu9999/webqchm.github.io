@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tất cả sản phẩm – QCMH</title>
+  <meta name="description" content="Danh sách linh kiện PC, màn hình, gear và bàn ghế tại QCMH. Lọc theo danh mục, thương hiệu, khoảng giá.">
+  <meta name="theme-color" content="#8c0c26">
+  <link rel="icon" type="image/png" href="../img/logo/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/support-chat-u215.css">
+  <link rel="stylesheet" href="../css/language-picker.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main id="main" tabindex="-1">
+    <nav class="crumbs wrap" aria-label="Đường dẫn"><ol id="crumbs"></ol></nav>
+
+    <header class="page-head wrap">
+      <h1 id="page-title">Tất cả sản phẩm</h1>
+      <p id="page-lead"></p>
+    </header>
+
+    <div class="wrap listing">
+
+      <aside class="filters" id="filters" aria-label="Bộ lọc sản phẩm">
+        <div class="filters__head">
+          <h2>Bộ lọc</h2>
+          <button class="iconbtn" type="button" id="filters-close" aria-label="Đóng bộ lọc"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg></button>
+        </div>
+        <form id="filter-form" autocomplete="off">
+          <fieldset class="fgroup">
+            <legend>Danh mục</legend>
+            <ul class="fcats" id="f-cats"></ul>
+          </fieldset>
+          <fieldset class="fgroup">
+            <legend>Thương hiệu</legend>
+            <div id="f-brands" translate="no"></div>
+          </fieldset>
+          <fieldset class="fgroup">
+            <legend>Khoảng giá</legend>
+            <div id="f-prices"></div>
+          </fieldset>
+          <fieldset class="fgroup">
+            <legend>Tình trạng</legend>
+            <label class="check"><input type="checkbox" name="sale" value="1"><span>Đang giảm giá</span></label>
+            <label class="check"><input type="checkbox" name="tag" value="new"><span>Hàng mới về</span></label>
+            <label class="check"><input type="checkbox" name="stock" value="1"><span>Còn hàng</span></label>
+          </fieldset>
+          <button class="btn btn--line btn--block" type="button" data-clear-filters>Xoá bộ lọc</button>
+        </form>
+      </aside>
+
+      <section aria-labelledby="result-count">
+        <div class="toolbar">
+          <h2 class="toolbar__count" id="result-count" aria-live="polite" tabindex="-1"></h2>
+          <div class="toolbar__right">
+            <button class="btn btn--line filters-open" type="button" id="filters-open"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-filter"/></svg>Bộ lọc</button>
+            <label for="sort" class="sr">Sắp xếp theo</label>
+            <select id="sort" name="sort">
+              <option value="new">Mới nhất</option>
+              <option value="price-asc">Giá thấp đến cao</option>
+              <option value="price-desc">Giá cao đến thấp</option>
+              <option value="off">Giảm giá nhiều nhất</option>
+              <option value="name">Tên A đến Z</option>
+            </select>
+          </div>
+        </div>
+        <div class="chips" id="chips" aria-label="Bộ lọc đang dùng"></div>
+        <div id="grid"></div>
+        <nav class="pager" id="pager" aria-label="Phân trang"></nav>
+      </section>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/pages/products.js"></script>
+  <script src="../js/translations.js"></script>
+  <script src="../js/i18n.js"></script>
+  <script src="../js/language-picker.js"></script>
+  <script src="../js/components/support-chat-u215.js"></script>
+</body>
+</html>

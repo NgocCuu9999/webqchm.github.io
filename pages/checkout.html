@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thanh toán – QCMH</title>
+  <meta name="description" content="Điền thông tin nhận hàng và chọn cách thanh toán để đặt hàng tại QCMH.">
+  <meta name="theme-color" content="#8c0c26">
+  <link rel="icon" type="image/png" href="../img/logo/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/support-chat-u215.css">
+  <link rel="stylesheet" href="../css/language-picker.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main id="main" tabindex="-1">
+    <nav class="crumbs wrap" aria-label="Đường dẫn"><ol><li><a href="index.html">Trang chủ</a></li><li><a href="cart.html">Giỏ hàng</a></li><li aria-current="page">Thanh toán</li></ol></nav>
+
+    <header class="page-head wrap">
+      <h1>Thanh toán</h1>
+      <p>Điền thông tin nhận hàng rồi bấm Đặt hàng. Nhân viên gọi xác nhận trước khi giao.</p>
+    </header>
+
+    <div class="wrap split" id="checkout-root">
+      <form class="stack" id="checkout-form" novalidate>
+
+        <section class="box" aria-labelledby="co-who">
+          <div class="box__body">
+            <h2 class="legend" id="co-who">Thông tin người nhận</h2>
+            <div class="form-grid form-grid--2">
+              <div class="field">
+                <label for="co-name">Họ và tên</label>
+                <input id="co-name" name="name" type="text" autocomplete="name" required aria-describedby="err-co-name" placeholder="Ví dụ: Nguyễn Văn An…">
+                <p class="field__err" id="err-co-name" data-err="name"></p>
+              </div>
+              <div class="field">
+                <label for="co-phone">Số điện thoại</label>
+                <input id="co-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required aria-describedby="err-co-phone" placeholder="Ví dụ: 0912 345 678…">
+                <p class="field__err" id="err-co-phone" data-err="phone"></p>
+              </div>
+              <div class="field">
+                <label for="co-email">Email <span class="hint">(không bắt buộc)</span></label>
+                <input id="co-email" name="email" type="email" inputmode="email" autocomplete="email" spellcheck="false" aria-describedby="err-co-email" placeholder="ban@example.com…">
+                <p class="field__err" id="err-co-email" data-err="email"></p>
+              </div>
+              <div class="field">
+                <label for="co-province">Tỉnh, thành phố</label>
+                <select id="co-province" name="province" autocomplete="address-level1" required aria-describedby="err-co-province">
+                  <option value="">Chọn tỉnh, thành phố</option>
+                </select>
+                <p class="field__err" id="err-co-province" data-err="province"></p>
+              </div>
+              <div class="field span-2">
+                <label for="co-address">Địa chỉ nhận hàng</label>
+                <input id="co-address" name="address" type="text" autocomplete="street-address" aria-describedby="err-co-address" placeholder="Số nhà, tên đường, phường hoặc xã…">
+                <p class="field__err" id="err-co-address" data-err="address"></p>
+              </div>
+              <div class="field span-2">
+                <label for="co-note">Ghi chú <span class="hint">(không bắt buộc)</span></label>
+                <textarea id="co-note" name="note" autocomplete="off" maxlength="500" placeholder="Giờ nhận hàng, thông tin xuất hoá đơn công ty…"></textarea>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="box">
+          <div class="box__body">
+            <fieldset>
+              <legend class="legend">Cách nhận hàng</legend>
+              <div class="radio-cards">
+                <label class="radio-card"><input type="radio" name="ship" value="standard" checked><span><b>Giao tiêu chuẩn</b><small>Nội thành trong ngày, tỉnh thành khác 2 – 4 ngày làm việc</small></span><em id="fee-standard"></em></label>
+                <label class="radio-card"><input type="radio" name="ship" value="express"><span><b>Giao hoả tốc trong 2 – 4 giờ</b><small>Chỉ có ở TP. Hồ Chí Minh và Hà Nội</small></span><em id="fee-express"></em></label>
+                <label class="radio-card"><input type="radio" name="ship" value="pickup"><span><b>Nhận tại showroom</b><small>Giữ hàng 3 ngày, mang theo mã đơn hàng</small></span><em>Miễn phí</em></label>
+              </div>
+              <p class="field__err" data-err="ship" aria-live="polite"></p>
+            </fieldset>
+          </div>
+        </section>
+
+        <section class="box">
+          <div class="box__body">
+            <fieldset>
+              <legend class="legend">Cách thanh toán</legend>
+              <div class="radio-cards">
+                <label class="radio-card"><input type="radio" name="pay" value="cod" checked><span><b>Thanh toán khi nhận hàng</b><small>Trả tiền mặt hoặc quẹt thẻ cho nhân viên giao hàng</small></span></label>
+                <label class="radio-card"><input type="radio" name="pay" value="bank"><span><b>Chuyển khoản ngân hàng</b><small>Nhận thông tin tài khoản qua tin nhắn sau khi xác nhận đơn</small></span></label>
+                <label class="radio-card"><input type="radio" name="pay" value="installment"><span><b>Trả góp 0% qua thẻ tín dụng</b><small>Cho đơn từ 3.000.000&nbsp;₫, nhân viên gọi lại để hướng dẫn</small></span></label>
+              </div>
+              <p class="field__err" data-err="pay" aria-live="polite"></p>
+            </fieldset>
+          </div>
+        </section>
+      </form>
+
+      <aside class="summary box" aria-labelledby="co-title">
+        <div class="box__head"><h2 id="co-title">Đơn hàng của bạn</h2><a class="link" href="cart.html">Sửa giỏ hàng</a></div>
+        <div class="box__body">
+          <ul id="co-items"></ul>
+          <dl class="sum sum--gap" id="co-sum"></dl>
+          <button class="btn btn--gold btn--lg btn--block" type="submit" form="checkout-form" id="place-order">Đặt hàng</button>
+          <p class="summary__hint">Website mẫu: bấm Đặt hàng không phát sinh thanh toán thật. Đơn hàng được lưu trên trình duyệt của bạn.</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/pages/checkout.js"></script>
+  <script src="../js/translations.js"></script>
+  <script src="../js/i18n.js"></script>
+  <script src="../js/language-picker.js"></script>
+  <script src="../js/components/support-chat-u215.js"></script>
+</body>
+</html>

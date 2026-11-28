@@ -1,247 +1,546 @@
-/* ==========================================================
-   data.js – Dữ liệu mẫu (thay cho database) + tạo ảnh SVG
-   Muốn thêm/sửa sản phẩm: chỉnh mảng PRODUCTS bên dưới.
-   ========================================================== */
-const BRAND = { name: 'Mạch Việt', tagline: 'Linh kiện điện tử chính hãng', hotline: '1900 6868', email: 'ban-hang@machviet.vn' };
+window.MX = window.MX || {};
 
-const CATEGORIES = [
-  { slug: 'vi-dieu-khien', name: 'Vi điều khiển & Board mạch', sub: ['Arduino', 'ESP32 / ESP8266', 'STM32', 'Raspberry Pi'] },
-  { slug: 'cam-bien',      name: 'Cảm biến',                   sub: ['Nhiệt độ - độ ẩm', 'Khoảng cách', 'Gia tốc - con quay', 'Khí gas'] },
-  { slug: 'ic',            name: 'IC & Bán dẫn',               sub: ['IC khuếch đại', 'IC định thời', 'IC nguồn', 'IC logic'] },
-  { slug: 'thu-dong',      name: 'Linh kiện thụ động',         sub: ['Điện trở', 'Tụ điện', 'LED', 'Cuộn cảm'] },
-  { slug: 'module',        name: 'Module & Nguồn',             sub: ['Module nguồn', 'Relay', 'Driver động cơ', 'Màn hình'] },
-  { slug: 'dung-cu',       name: 'Dụng cụ & Đo lường',         sub: ['Mỏ hàn', 'Đồng hồ vạn năng', 'Breadboard', 'Dây kết nối'] }
-];
+MX.data = {
 
-/* ---------- Tạo ảnh SVG minh hoạ cho từng loại linh kiện ---------- */
-function productImage(type, color, rot) {
-  color = color || '#0B6B52'; rot = rot || 0;
-  let g = '';
-  const pins = (x, y, n, gap, horiz) => {
-    let s = '';
-    for (let i = 0; i < n; i++) {
-      s += horiz
-        ? `<rect x="${x + i * gap}" y="${y}" width="9" height="14" fill="#1a1f26"/><rect x="${x + i * gap + 2}" y="${y + 3}" width="5" height="8" fill="#F0B92B"/>`
-        : `<rect x="${x}" y="${y + i * gap}" width="14" height="9" fill="#9aa5a0"/>`;
+  // Reference snapshot from https://open.er-api.com/v6/latest/USD, in units per USD.
+  exchangeRates: {
+    date: '2026-11-27',
+    perUSD: { VND: 25812.618974, USD: 1, JPY: 159.277231, CNY: 6.674963 }
+  },
+
+  store: {
+    name: 'QCMH',
+    slogan: 'Linh kiện PC & góc máy',
+    hotline: '0963.202.697',
+    hotlineHref: 'tel:0963202697',
+    email: 'hotro@qcmh.linda.com',
+    hours: '8:30 – 21:00 mỗi ngày trừ thứ 2 đến Chủ Nhật',
+    showrooms: [
+      { name: 'Showroom TP. Hồ Chí Minh', address: '12 Đường Nháp, Phường Mẫu, TP. Hồ Chí Minh', phone: '0963.202.697' },
+      { name: 'Showroom Hà Nội', address: '34 Phố Ví Dụ, Phường Ngẫu Hứng, Hà Nội', phone: '0963.202.697' }
+    ],
+    freeShipFrom: 2000000,
+    shipFee: 30000,
+    expressFee: 60000
+  },
+
+  categories: [
+    {
+      id: 'cpu', name: 'CPU', full: 'CPU – Bộ vi xử lý', group: 'Linh kiện', silk: 'CPU1', warranty: 36,
+      blurb: 'Chọn CPU theo socket của bo mạch chủ. Chơi game ưu tiên xung đơn nhân cao và bộ nhớ đệm lớn; dựng phim, render ưu tiên nhiều nhân.'
+    },
+    {
+      id: 'mainboard', name: 'Mainboard', full: 'Mainboard – Bo mạch chủ', group: 'Linh kiện', silk: 'PCH', warranty: 36,
+      blurb: 'Bo mạch chủ quyết định socket CPU, loại RAM và số khe M.2. Kiểm tra kích thước (ATX, mATX) có vừa vỏ case trước khi mua.'
+    },
+    {
+      id: 'ram', name: 'RAM', full: 'RAM – Bộ nhớ trong', group: 'Linh kiện', silk: 'DIMM_A2', warranty: 60,
+      blurb: 'Lắp RAM theo cặp để chạy kênh đôi. DDR4 và DDR5 không cắm lẫn được: hãy xem bo mạch chủ hỗ trợ loại nào.'
+    },
+    {
+      id: 'vga', name: 'Card màn hình', full: 'VGA – Card màn hình', group: 'Linh kiện', silk: 'PCIEX16_1', warranty: 36,
+      blurb: 'Xem dung lượng VRAM theo độ phân giải bạn chơi, và kiểm tra công suất nguồn cùng chiều dài card so với vỏ case.'
+    },
+    {
+      id: 'storage', name: 'Ổ cứng', full: 'Ổ cứng SSD & HDD', group: 'Linh kiện', silk: 'M2_1', warranty: 60,
+      blurb: 'SSD NVMe cho hệ điều hành và game, HDD cho kho dữ liệu dung lượng lớn. Bo mạch chủ cần có khe M.2 tương ứng chuẩn PCIe.'
+    },
+    {
+      id: 'psu', name: 'Nguồn', full: 'Nguồn máy tính (PSU)', group: 'Linh kiện', silk: 'ATX_PWR1', warranty: 60,
+      blurb: 'Chọn nguồn dư khoảng 30% so với tổng công suất máy. Chuẩn ATX 3.x có sẵn đầu 12V-2×6 cho card đời mới.'
+    },
+    {
+      id: 'case', name: 'Vỏ case', full: 'Vỏ máy tính (Case)', group: 'Linh kiện', silk: 'F_PANEL', warranty: 12,
+      blurb: 'Kiểm tra case hỗ trợ kích thước bo mạch chủ, chiều dài card màn hình và chiều cao tản nhiệt bạn định lắp.'
+    },
+    {
+      id: 'cooler', name: 'Tản nhiệt', full: 'Tản nhiệt CPU', group: 'Linh kiện', silk: 'CPU_FAN', warranty: 24,
+      blurb: 'Tản khí tháp đôi đủ cho phần lớn CPU. Tản nước AIO 360 mm hợp với CPU nhiều nhân chạy nặng trong thời gian dài.'
+    },
+    {
+      id: 'monitor', name: 'Màn hình', full: 'Màn hình máy tính', group: 'Màn hình & gear', silk: 'DP_HDMI', warranty: 24,
+      blurb: 'Tần số quét cao cho game bắn súng, tấm nền chuẩn màu cho đồ hoạ. Card màn hình cần đủ mạnh để tận dụng tần số quét.'
+    },
+    {
+      id: 'keyboard', name: 'Bàn phím', full: 'Bàn phím', group: 'Màn hình & gear', silk: 'USB_12', warranty: 24,
+      blurb: 'Bàn phím cơ khác nhau ở loại switch, số phím và kiểu kết nối. Layout TKL hoặc 75% tiết kiệm chỗ cho chuột.'
+    },
+    {
+      id: 'mouse', name: 'Chuột', full: 'Chuột máy tính', group: 'Màn hình & gear', silk: 'USB_34', warranty: 24,
+      blurb: 'Chọn chuột theo kích thước bàn tay và kiểu cầm. Chuột nhẹ dưới 65 g hợp game bắn súng.'
+    },
+    {
+      id: 'headset', name: 'Tai nghe', full: 'Tai nghe', group: 'Màn hình & gear', silk: 'AUDIO', warranty: 24,
+      blurb: 'Tai nghe không dây 2.4 GHz có độ trễ thấp, hợp chơi game. Bản có dây thường nhẹ và rẻ hơn.'
+    },
+    {
+      id: 'desk', name: 'Bàn máy tính', full: 'Bàn máy tính', group: 'Bàn & ghế', silk: '', warranty: 12,
+      blurb: 'Mặt bàn sâu từ 60 cm đặt màn hình 27 inch thoải mái. Bàn nâng hạ giúp đổi tư thế đứng, ngồi trong ngày.'
+    },
+    {
+      id: 'chair', name: 'Ghế máy tính', full: 'Ghế máy tính', group: 'Bàn & ghế', silk: '', warranty: 12,
+      blurb: 'Ghế công thái học chỉnh được tựa lưng, tay vịn và độ sâu đệm ngồi sẽ đỡ mỏi hơn khi ngồi nhiều giờ.'
     }
-    return s;
-  };
-  if (type === 'board') {
-    g = `<rect x="60" y="105" width="280" height="190" rx="12" fill="${color}"/>
-      <rect x="60" y="105" width="280" height="190" rx="12" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="3"/>
-      ${pins(74, 112, 15, 18, true)}${pins(74, 274, 15, 18, true)}
-      <rect x="36" y="170" width="52" height="60" rx="4" fill="#b8c2be"/><rect x="42" y="178" width="40" height="44" rx="2" fill="#7c8783"/>
-      <rect x="150" y="155" width="100" height="90" rx="6" fill="#1a1f26"/>
-      <circle cx="166" cy="171" r="4" fill="#555"/>
-      <rect x="170" y="190" width="60" height="5" rx="2" fill="#4a5560"/><rect x="170" y="203" width="44" height="5" rx="2" fill="#4a5560"/>
-      <rect x="275" y="160" width="26" height="18" fill="#c9c3a6"/><rect x="275" y="190" width="26" height="18" fill="#c9c3a6"/>
-      <circle cx="90" cy="135" r="6" fill="#F0B92B"/><circle cx="310" cy="265" r="6" fill="#F0B92B"/>
-      <path d="M100 250 H140 V225 M250 250 H290 V215" stroke="#F0B92B" stroke-opacity=".55" stroke-width="2" fill="none"/>`;
-  } else if (type === 'chip') {
-    let l = '';
-    for (let i = 0; i < 8; i++) l += `<rect x="96" y="${128 + i * 20}" width="34" height="10" rx="2" fill="#aeb8b3"/><rect x="270" y="${128 + i * 20}" width="34" height="10" rx="2" fill="#aeb8b3"/>`;
-    g = `${l}<rect x="126" y="112" width="148" height="176" rx="8" fill="#1a1f26"/>
-      <circle cx="152" cy="138" r="7" fill="#0a0d11"/>
-      <rect x="150" y="185" width="100" height="6" rx="3" fill="#59646f"/><rect x="150" y="203" width="70" height="6" rx="3" fill="#59646f"/><rect x="150" y="221" width="90" height="6" rx="3" fill="#59646f"/>`;
-  } else if (type === 'sensor') {
-    g = `<rect x="110" y="90" width="180" height="210" rx="10" fill="${color}"/>
-      <rect x="135" y="112" width="130" height="110" rx="6" fill="#e9eef2"/>
-      ${[0,1,2,3,4,5].map(i => `<line x1="${148 + i * 22}" y1="122" x2="${148 + i * 22}" y2="212" stroke="#9fb0bb" stroke-width="3"/>`).join('')}
-      <circle cx="125" cy="105" r="5" fill="#F0B92B"/><circle cx="275" cy="105" r="5" fill="#F0B92B"/>
-      <rect x="140" y="240" width="120" height="34" rx="3" fill="#1a1f26"/>
-      ${[0,1,2,3].map(i => `<rect x="${150 + i * 28}" y="274" width="10" height="26" fill="#F0B92B"/>`).join('')}`;
-  } else if (type === 'module') {
-    g = `<rect x="55" y="105" width="290" height="190" rx="10" fill="${color}"/>
-      <rect x="85" y="130" width="100" height="90" rx="6" fill="#2a6fd0"/><rect x="95" y="142" width="80" height="6" rx="3" fill="#8db4ee"/>
-      <rect x="205" y="130" width="60" height="40" rx="4" fill="#1a1f26"/>
-      <rect x="285" y="120" width="44" height="50" rx="4" fill="#3fb37f"/><circle cx="307" cy="145" r="12" fill="#1c6b49"/>
-      <rect x="285" y="205" width="44" height="50" rx="4" fill="#3fb37f"/><circle cx="307" cy="230" r="12" fill="#1c6b49"/>
-      <circle cx="215" cy="205" r="7" fill="#d9433b"/><circle cx="240" cy="205" r="7" fill="#7ee081"/>
-      ${pins(80, 268, 8, 18, true)}`;
-  } else if (type === 'passive') {
-    const res = (y, bands) => `<rect x="60" y="${y + 13}" width="280" height="4" fill="#9aa5a0"/>
-      <rect x="110" y="${y}" width="180" height="30" rx="15" fill="#e6d3a8"/>
-      ${bands.map((c, i) => `<rect x="${140 + i * 30}" y="${y}" width="10" height="30" fill="${c}"/>`).join('')}`;
-    g = res(110, ['#8b4513', '#111', '#d9433b', '#d4af37']) + res(165, ['#d9433b', '#d9433b', '#8b4513', '#d4af37']) +
-        res(220, ['#f0b92b', '#7a3fb0', '#2f7d4a', '#d4af37']) +
-        `<circle cx="120" cy="290" r="16" fill="#d9433b"/><circle cx="170" cy="290" r="16" fill="#f0b92b"/><circle cx="220" cy="290" r="16" fill="#3fb37f"/><circle cx="270" cy="290" r="16" fill="#2a6fd0"/>`;
-  } else if (type === 'iron') {
-    g = `<g transform="rotate(-35 200 200)"><rect x="70" y="180" width="130" height="40" rx="20" fill="#1a1f26"/>
-      <rect x="200" y="188" width="60" height="24" fill="#aeb8b3"/><rect x="260" y="194" width="70" height="12" fill="#c9d1cd"/><path d="M330 194 L365 200 L330 206 Z" fill="#F0B92B"/>
-      <rect x="100" y="186" width="70" height="28" rx="14" fill="#F0B92B"/></g>`;
-  } else if (type === 'meter') {
-    g = `<rect x="110" y="70" width="180" height="260" rx="18" fill="#F0B92B"/>
-      <rect x="130" y="92" width="140" height="70" rx="6" fill="#cfe3d6"/><text x="255" y="146" font-size="40" font-family="monospace" text-anchor="end" fill="#1a1f26">12.47</text>
-      <circle cx="200" cy="235" r="46" fill="#1a1f26"/><line x1="200" y1="235" x2="200" y2="200" stroke="#F0B92B" stroke-width="6" stroke-linecap="round"/>
-      <circle cx="145" cy="305" r="9" fill="#d9433b"/><circle cx="200" cy="305" r="9" fill="#111"/><circle cx="255" cy="305" r="9" fill="#111"/>`;
-  } else if (type === 'breadboard') {
-    let h = '';
-    for (let r = 0; r < 10; r++) for (let c = 0; c < 20; c++) h += `<rect x="${86 + c * 12}" y="${112 + r * 14 + (r > 4 ? 22 : 0)}" width="6" height="6" rx="1" fill="#333"/>`;
-    g = `<rect x="60" y="90" width="280" height="220" rx="8" fill="#f2f2ee" stroke="#c9c9c0" stroke-width="3"/>
-      <rect x="60" y="192" width="280" height="14" fill="#dcdcd2"/>
-      <rect x="72" y="98" width="256" height="3" fill="#d9433b"/><rect x="72" y="297" width="256" height="3" fill="#2a6fd0"/>${h}`;
-  } else if (type === 'wires') {
-    const cols = ['#d9433b', '#f0b92b', '#3fb37f', '#2a6fd0', '#7a3fb0', '#111'];
-    g = cols.map((c, i) => `<path d="M${90 + i * 14} 300 C${90 + i * 14} 160 ${300 - i * 10} 240 ${300 - i * 10} 100" stroke="${c}" stroke-width="9" fill="none" stroke-linecap="round"/><rect x="${300 - i * 10 - 5}" y="92" width="10" height="18" fill="#1a1f26"/>`).join('');
-  } else if (type === 'led') {
-    const cs = ['#d9433b', '#f0b92b', '#3fb37f', '#2a6fd0', '#e9eef2'];
-    g = cs.map((c, i) => `<g transform="translate(${88 + i * 54} 120)"><path d="M0 60 V-8 a20 20 0 0 1 40 0 V60 Z" fill="${c}" fill-opacity=".9"/><rect x="-4" y="60" width="48" height="6" fill="${c}"/><rect x="6" y="66" width="3" height="90" fill="#aeb8b3"/><rect x="31" y="66" width="3" height="70" fill="#aeb8b3"/></g>`).join('');
-  }
-  return 'data:image/svg+xml;utf8,' + encodeURIComponent(
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><rect width="400" height="400" fill="#EDF2EF"/>
-     <g opacity=".5" stroke="#cfd9d4" stroke-width="1">${Array.from({length: 9}, (_, i) => `<path d="M${i * 50} 0V400M0 ${i * 50}H400"/>`).join('')}</g>
-     <g transform="rotate(${rot} 200 200)">${g}</g></svg>`);
-}
+  ],
 
-/* ---------- Danh sách sản phẩm ---------- */
-const P = (id, cat, name, sku, brand, price, old, stock, rating, reviews, badge, img, color, desc, specs, tags) =>
-  ({ id, cat, name, sku, brand, price, old, stock, rating, reviews, badge, img, color, desc, specs, tags: tags || [] });
+  products: [
 
-const PRODUCTS = [
-  P(1,'vi-dieu-khien','Kit phát triển ESP32-S3 DevKitC-1 N8R8','ESP32-S3-DEVKITC-1','Espressif',189000,225000,120,4.8,312,'Bán chạy','board','#0B6B52','Kit ESP32-S3 hai nhân, Wi-Fi và Bluetooth 5 LE, 8MB Flash và 8MB PSRAM, hỗ trợ AI vector instruction. Phù hợp IoT, camera, giao diện màn hình cảm ứng.',{'Vi xử lý':'Xtensa LX7 dual-core 240MHz','Bộ nhớ':'8MB Flash / 8MB PSRAM','Kết nối':'Wi-Fi 802.11 b/g/n, BLE 5.0','GPIO':'45 chân','Điện áp':'3.3V (cấp qua USB-C 5V)','Kích thước':'69 x 25.5 mm'},['esp32','wifi','iot']),
-  P(2,'vi-dieu-khien','Arduino UNO R3 chính hãng (ATmega328P)','A000066','Arduino',689000,null,45,4.9,205,'','board','#00878F','Board Arduino UNO R3 chính hãng sản xuất tại Ý, lựa chọn số một để học lập trình nhúng.',{'Vi điều khiển':'ATmega328P','Xung nhịp':'16MHz','Chân số':'14 (6 PWM)','Chân analog':'6','Điện áp':'5V','Nguồn vào':'7-12V'},['arduino','uno']),
-  P(3,'vi-dieu-khien','Raspberry Pi Pico W (RP2040 + Wi-Fi)','RPI-PICO-W','Raspberry Pi',149000,169000,80,4.7,148,'Mới','board','#2E8B57','Board RP2040 hai nhân, tích hợp Wi-Fi, lập trình bằng MicroPython hoặc C/C++.',{'Vi xử lý':'RP2040 dual Cortex-M0+','Xung nhịp':'133MHz','RAM':'264KB','Flash':'2MB','Kết nối':'Wi-Fi 2.4GHz','GPIO':'26'},['pico','rp2040']),
-  P(4,'vi-dieu-khien','STM32F103C8T6 Blue Pill','STM32F103C8T6','STMicroelectronics',85000,null,200,4.6,176,'','board','#1E4FA3','Board STM32 Cortex-M3 nhỏ gọn, giá rẻ, nhiều ngoại vi.',{'Lõi':'ARM Cortex-M3 72MHz','Flash':'64KB','SRAM':'20KB','Giao tiếp':'USB, CAN, SPI, I2C, UART','Điện áp':'2.0-3.6V'},['stm32','arm']),
-  P(5,'vi-dieu-khien','NodeMCU ESP8266 V3 CH340','NODEMCU-V3','Lolin',95000,115000,150,4.5,264,'','board','#3B3B3B','Board Wi-Fi ESP8266 phổ biến, dễ lập trình bằng Arduino IDE.',{'Chip':'ESP-12E','Flash':'4MB','GPIO':'11','USB':'CH340','Điện áp':'3.3V'},['esp8266','wifi']),
-  P(6,'vi-dieu-khien','Raspberry Pi 5 – 8GB RAM','RPI5-8GB','Raspberry Pi',2890000,null,18,4.9,92,'Mới','board','#B3262B','Máy tính nhúng Raspberry Pi 5, CPU Cortex-A76 2.4GHz, 8GB RAM, hai cổng camera/hiển thị.',{'CPU':'Broadcom BCM2712 4 nhân 2.4GHz','RAM':'8GB LPDDR4X','Kết nối':'Wi-Fi 5, BT 5.0, Gigabit','USB':'2x USB 3.0, 2x USB 2.0','Video':'2x micro-HDMI 4Kp60'},['raspberry','pi5']),
+    {
+      id: 'cpu-i5-14400f', cat: 'cpu', brand: 'Intel', name: 'Intel Core i5-14400F', price: 3690000, old: 4190000, added: '2026-05-12', flash: true, stock: 24,
+      socket: 'LGA1700', watt: 65, specs: { 'Số nhân / luồng': '10 nhân / 16 luồng', 'Socket': 'LGA1700', 'Xung nhịp tối đa': '4,7 GHz', 'Công suất cơ bản': '65 W', 'Đồ hoạ tích hợp': 'Không' }
+    },
+    {
+      id: 'cpu-u5-245k', cat: 'cpu', brand: 'Intel', name: 'Intel Core Ultra 5 245K', price: 7490000, old: 8290000, added: '2026-07-03', stock: 15,
+      socket: 'LGA1851', watt: 125, specs: { 'Số nhân / luồng': '14 nhân / 14 luồng', 'Socket': 'LGA1851', 'Xung nhịp tối đa': '5,2 GHz', 'Công suất cơ bản': '125 W', 'Đồ hoạ tích hợp': 'Intel Graphics' }
+    },
+    {
+      id: 'cpu-u7-265k', cat: 'cpu', brand: 'Intel', name: 'Intel Core Ultra 7 265K', price: 9990000, added: '2026-07-03', stock: 11,
+      socket: 'LGA1851', watt: 125, specs: { 'Số nhân / luồng': '20 nhân / 20 luồng', 'Socket': 'LGA1851', 'Xung nhịp tối đa': '5,5 GHz', 'Công suất cơ bản': '125 W', 'Đồ hoạ tích hợp': 'Intel Graphics' }
+    },
+    {
+      id: 'cpu-u9-285k', cat: 'cpu', brand: 'Intel', name: 'Intel Core Ultra 9 285K', price: 15490000, old: 16990000, added: '2026-08-19', stock: 6,
+      socket: 'LGA1851', watt: 125, specs: { 'Số nhân / luồng': '24 nhân / 24 luồng', 'Socket': 'LGA1851', 'Xung nhịp tối đa': '5,7 GHz', 'Công suất cơ bản': '125 W', 'Đồ hoạ tích hợp': 'Intel Graphics' }
+    },
+    {
+      id: 'cpu-r5-7600', cat: 'cpu', brand: 'AMD', name: 'AMD Ryzen 5 7600', price: 4890000, added: '2026-04-22', stock: 20,
+      socket: 'AM5', watt: 65, specs: { 'Số nhân / luồng': '6 nhân / 12 luồng', 'Socket': 'AM5', 'Xung nhịp tối đa': '5,1 GHz', 'Công suất thiết kế': '65 W', 'Đồ hoạ tích hợp': 'Radeon Graphics' }
+    },
+    {
+      id: 'cpu-r5-9600x', cat: 'cpu', brand: 'AMD', name: 'AMD Ryzen 5 9600X', price: 5990000, old: 6790000, added: '2026-09-08', stock: 18,
+      socket: 'AM5', watt: 65, specs: { 'Số nhân / luồng': '6 nhân / 12 luồng', 'Socket': 'AM5', 'Xung nhịp tối đa': '5,4 GHz', 'Công suất thiết kế': '65 W', 'Đồ hoạ tích hợp': 'Radeon Graphics' }
+    },
+    {
+      id: 'cpu-r7-9700x', cat: 'cpu', brand: 'AMD', name: 'AMD Ryzen 7 9700X', price: 8490000, added: '2026-09-08', stock: 12,
+      socket: 'AM5', watt: 65, specs: { 'Số nhân / luồng': '8 nhân / 16 luồng', 'Socket': 'AM5', 'Xung nhịp tối đa': '5,5 GHz', 'Công suất thiết kế': '65 W', 'Đồ hoạ tích hợp': 'Radeon Graphics' }
+    },
+    {
+      id: 'cpu-r7-9800x3d', cat: 'cpu', brand: 'AMD', name: 'AMD Ryzen 7 9800X3D', price: 12990000, added: '2026-10-27', isNew: true, stock: 9,
+      socket: 'AM5', watt: 120, specs: { 'Số nhân / luồng': '8 nhân / 16 luồng', 'Socket': 'AM5', 'Xung nhịp tối đa': '5,2 GHz', 'Bộ nhớ đệm L3': '96 MB (3D V-Cache)', 'Công suất thiết kế': '120 W' }
+    },
+    {
+      id: 'cpu-r9-9950x3d', cat: 'cpu', brand: 'AMD', name: 'AMD Ryzen 9 9950X3D', price: 18990000, added: '2026-11-04', isNew: true, stock: 3,
+      socket: 'AM5', watt: 170, specs: { 'Số nhân / luồng': '16 nhân / 32 luồng', 'Socket': 'AM5', 'Xung nhịp tối đa': '5,7 GHz', 'Bộ nhớ đệm L3': '128 MB (3D V-Cache)', 'Công suất thiết kế': '170 W' }
+    },
 
-  P(7,'cam-bien','Cảm biến nhiệt độ độ ẩm DHT22 (AM2302)','DHT22-AM2302','Aosong',68000,80000,300,4.6,421,'Bán chạy','sensor','#1E4FA3','Đo nhiệt độ và độ ẩm số, độ chính xác cao hơn DHT11.',{'Nhiệt độ':'-40 đến 80°C (±0.5°C)','Độ ẩm':'0-100% RH (±2%)','Điện áp':'3.3-6V','Giao tiếp':'1-Wire','Chu kỳ đọc':'2 giây'},['dht22','nhiet-do']),
-  P(8,'cam-bien','Cảm biến siêu âm HC-SR04','HC-SR04','Elecfreaks',22000,null,500,4.5,530,'','sensor','#1E7FA3','Đo khoảng cách 2-400cm bằng sóng siêu âm.',{'Tầm đo':'2-400 cm','Góc đo':'15°','Điện áp':'5V','Dòng':'15mA','Tần số':'40kHz'},['sieu-am']),
-  P(9,'cam-bien','Cảm biến gia tốc và con quay MPU-6050 GY-521','MPU-6050-GY521','InvenSense',45000,null,180,4.7,238,'','sensor','#5B3FA3','IMU 6 trục (3 trục gia tốc và 3 trục gyro), giao tiếp I2C.',{'Trục':'6-DoF','Gia tốc':'±2/4/8/16g','Gyro':'±250-2000°/s','Giao tiếp':'I2C','Điện áp':'3-5V'},['imu','i2c']),
-  P(10,'cam-bien','Cảm biến khí gas MQ-2','MQ-2','Hanwei',35000,42000,220,4.3,167,'','sensor','#B3262B','Phát hiện khí gas LPG, khói, hydro, CO. Có ngõ ra analog và digital.',{'Khí phát hiện':'LPG, khói, H2, CO','Điện áp':'5V','Ngõ ra':'Analog + Digital','Thời gian làm nóng':'20 giây'},['gas','mq2']),
-  P(11,'cam-bien','Cảm biến áp suất BME280 (I2C/SPI)','BME280-3V3','Bosch',79000,95000,90,4.8,201,'Mới','sensor','#0B6B52','Đo nhiệt độ, độ ẩm và áp suất khí quyển, tiết kiệm điện.',{'Áp suất':'300-1100 hPa','Nhiệt độ':'-40 đến 85°C','Độ ẩm':'0-100%','Giao tiếp':'I2C/SPI','Điện áp':'1.8-3.6V'},['bme280']),
-  P(12,'cam-bien','Cảm biến chuyển động PIR HC-SR501','HC-SR501','Generic',25000,null,260,4.4,310,'','sensor','#E0A51B','Phát hiện chuyển động hồng ngoại, điều chỉnh được độ nhạy và thời gian.',{'Tầm phát hiện':'3-7m','Góc':'120°','Điện áp':'5-20V','Ngõ ra':'3.3V TTL'},['pir']),
+    {
+      id: 'mb-msi-b760m-e-d4', cat: 'mainboard', brand: 'MSI', name: 'MSI PRO B760M-E DDR4', price: 2390000, added: '2026-03-15', stock: 14,
+      socket: 'LGA1700', ddr: 'DDR4', specs: { 'Socket': 'LGA1700', 'Chipset': 'Intel B760', 'RAM hỗ trợ': 'DDR4, 2 khe', 'Kích thước': 'Micro-ATX', 'Khe M.2': '1' }
+    },
+    {
+      id: 'mb-asus-tuf-b760m', cat: 'mainboard', brand: 'ASUS', name: 'ASUS TUF Gaming B760M-Plus WiFi II', price: 4290000, old: 4690000, added: '2026-05-20', stock: 10,
+      socket: 'LGA1700', ddr: 'DDR5', specs: { 'Socket': 'LGA1700', 'Chipset': 'Intel B760', 'RAM hỗ trợ': 'DDR5, 4 khe', 'Kích thước': 'Micro-ATX', 'Kết nối không dây': 'Wi-Fi 6, Bluetooth' }
+    },
+    {
+      id: 'mb-msi-b860-tomahawk', cat: 'mainboard', brand: 'MSI', name: 'MSI MAG B860 Tomahawk WiFi', price: 5990000, added: '2026-10-21', isNew: true, stock: 8,
+      socket: 'LGA1851', ddr: 'DDR5', specs: { 'Socket': 'LGA1851', 'Chipset': 'Intel B860', 'RAM hỗ trợ': 'DDR5, 4 khe', 'Kích thước': 'ATX', 'Kết nối không dây': 'Wi-Fi 7, Bluetooth' }
+    },
+    {
+      id: 'mb-msi-z890-p', cat: 'mainboard', brand: 'MSI', name: 'MSI PRO Z890-P WiFi', price: 6790000, old: 7490000, added: '2026-07-11', stock: 7,
+      socket: 'LGA1851', ddr: 'DDR5', specs: { 'Socket': 'LGA1851', 'Chipset': 'Intel Z890', 'RAM hỗ trợ': 'DDR5, 4 khe', 'Kích thước': 'ATX', 'Kết nối không dây': 'Wi-Fi 7, Bluetooth' }
+    },
+    {
+      id: 'mb-gb-b650m-aorus', cat: 'mainboard', brand: 'Gigabyte', name: 'Gigabyte B650M Aorus Elite AX', price: 4490000, old: 4990000, added: '2026-04-30', stock: 13,
+      socket: 'AM5', ddr: 'DDR5', specs: { 'Socket': 'AM5', 'Chipset': 'AMD B650', 'RAM hỗ trợ': 'DDR5, 4 khe', 'Kích thước': 'Micro-ATX', 'Kết nối không dây': 'Wi-Fi 6E, Bluetooth' }
+    },
+    {
+      id: 'mb-asrock-b850m-pro', cat: 'mainboard', brand: 'ASRock', name: 'ASRock B850M Pro RS WiFi', price: 4790000, added: '2026-10-30', isNew: true, stock: 9,
+      socket: 'AM5', ddr: 'DDR5', specs: { 'Socket': 'AM5', 'Chipset': 'AMD B850', 'RAM hỗ trợ': 'DDR5, 4 khe', 'Kích thước': 'Micro-ATX', 'Kết nối không dây': 'Wi-Fi 6E, Bluetooth' }
+    },
+    {
+      id: 'mb-asus-strix-x870a', cat: 'mainboard', brand: 'ASUS', name: 'ASUS ROG Strix X870-A Gaming WiFi', price: 9490000, added: '2026-08-25', stock: 4,
+      socket: 'AM5', ddr: 'DDR5', specs: { 'Socket': 'AM5', 'Chipset': 'AMD X870', 'RAM hỗ trợ': 'DDR5, 4 khe', 'Kích thước': 'ATX', 'Kết nối không dây': 'Wi-Fi 7, Bluetooth' }
+    },
 
-  P(13,'ic','IC khuếch đại thuật toán LM358P DIP-8 (gói 5 con)','LM358P-5PCS','Texas Instruments',15000,null,800,4.7,145,'','chip','','Op-amp kép, nguồn đơn 3-32V, dùng phổ biến trong mạch khuếch đại và so sánh.',{'Số kênh':'2','Điện áp':'3-32V','Băng thông':'1MHz','Kiểu chân':'DIP-8'},['op-amp']),
-  P(14,'ic','IC định thời NE555P DIP-8 (gói 10 con)','NE555P-10PCS','Texas Instruments',25000,30000,650,4.8,289,'Bán chạy','chip','','IC định thời huyền thoại, tạo xung, dao động, hẹn giờ.',{'Điện áp':'4.5-16V','Dòng ra':'200mA','Kiểu chân':'DIP-8'},['555','timer']),
-  P(15,'ic','Vi điều khiển ATmega328P-PU DIP-28','ATMEGA328P-PU','Microchip',75000,null,140,4.7,98,'','chip','','Vi điều khiển AVR 8-bit đã nạp bootloader Arduino.',{'Flash':'32KB','SRAM':'2KB','EEPROM':'1KB','Xung nhịp':'20MHz','Kiểu chân':'DIP-28'},['avr']),
-  P(16,'ic','IC ổn áp AMS1117-3.3V SOT-223 (gói 10 con)','AMS1117-3.3-10PCS','Advanced Monolithic',18000,null,1200,4.6,120,'','chip','','Ổn áp LDO 3.3V 1A, phổ biến trong các mạch ESP32, STM32.',{'Điện áp ra':'3.3V','Dòng ra':'1A','Dropout':'1.1V','Kiểu chân':'SOT-223'},['ldo']),
-  P(17,'ic','IC ghi dịch 74HC595N DIP-16 (gói 5 con)','74HC595N-5PCS','Nexperia',20000,null,0,4.5,77,'','chip','','Thanh ghi dịch 8-bit nối tiếp sang song song, mở rộng chân I/O.',{'Số bit':'8','Điện áp':'2-6V','Kiểu chân':'DIP-16'},['shift-register']),
+    {
+      id: 'ram-fury-d4-16', cat: 'ram', brand: 'Kingston', name: 'Kingston Fury Beast 16GB (2×8GB) DDR4 3200', price: 1190000, added: '2026-02-18', stock: 30,
+      ddr: 'DDR4', specs: { 'Dung lượng': '16 GB (2 × 8 GB)', 'Loại': 'DDR4', 'Bus': '3200 MHz', 'Độ trễ': 'CL16', 'Đèn LED': 'Không' }
+    },
+    {
+      id: 'ram-fury-d5-16', cat: 'ram', brand: 'Kingston', name: 'Kingston Fury Beast 16GB (1×16GB) DDR5 5600', price: 1590000, old: 1790000, added: '2026-06-02', stock: 26,
+      ddr: 'DDR5', specs: { 'Dung lượng': '16 GB (1 × 16 GB)', 'Loại': 'DDR5', 'Bus': '5600 MHz', 'Độ trễ': 'CL36', 'Đèn LED': 'Không' }
+    },
+    {
+      id: 'ram-vengeance-32', cat: 'ram', brand: 'Corsair', name: 'Corsair Vengeance 32GB (2×16GB) DDR5 6000 CL30', price: 3290000, old: 3690000, added: '2026-06-17', flash: true, stock: 17,
+      ddr: 'DDR5', specs: { 'Dung lượng': '32 GB (2 × 16 GB)', 'Loại': 'DDR5', 'Bus': '6000 MHz', 'Độ trễ': 'CL30', 'Đèn LED': 'Không' }
+    },
+    {
+      id: 'ram-trident-z5-32', cat: 'ram', brand: 'G.Skill', name: 'G.Skill Trident Z5 RGB 32GB (2×16GB) DDR5 6400', price: 3890000, added: '2026-08-06', stock: 9,
+      ddr: 'DDR5', specs: { 'Dung lượng': '32 GB (2 × 16 GB)', 'Loại': 'DDR5', 'Bus': '6400 MHz', 'Độ trễ': 'CL32', 'Đèn LED': 'RGB' }
+    },
+    {
+      id: 'ram-delta-32', cat: 'ram', brand: 'TeamGroup', name: 'TeamGroup T-Force Delta RGB 32GB (2×16GB) DDR5 6000', price: 3190000, added: '2026-10-24', isNew: true, stock: 14,
+      ddr: 'DDR5', specs: { 'Dung lượng': '32 GB (2 × 16 GB)', 'Loại': 'DDR5', 'Bus': '6000 MHz', 'Độ trễ': 'CL30', 'Đèn LED': 'RGB' }
+    },
+    {
+      id: 'ram-dominator-64', cat: 'ram', brand: 'Corsair', name: 'Corsair Dominator Titanium 64GB (2×32GB) DDR5 6000', price: 7990000, added: '2026-11-02', isNew: true, stock: 5,
+      ddr: 'DDR5', specs: { 'Dung lượng': '64 GB (2 × 32 GB)', 'Loại': 'DDR5', 'Bus': '6000 MHz', 'Độ trễ': 'CL30', 'Đèn LED': 'RGB' }
+    },
 
-  P(18,'thu-dong','Bộ điện trở 1/4W 1% – 600 chiếc, 30 giá trị','KIT-RES-600','Yageo',89000,105000,95,4.8,340,'Bán chạy','passive','','Bộ điện trở sai số 1% đóng gói túi phân loại, 30 giá trị phổ biến từ 10Ω đến 1MΩ.',{'Công suất':'1/4W','Sai số':'1%','Số lượng':'600 chiếc','Giá trị':'30 loại'},['dien-tro','bo-kit']),
-  P(19,'thu-dong','Bộ tụ gốm và tụ hoá 500 chiếc','KIT-CAP-500','Samwha',129000,null,60,4.6,112,'','passive','','Bộ tụ gốm 10pF-100nF và tụ hoá 1-470µF, kèm hộp chia ngăn.',{'Số lượng':'500 chiếc','Tụ gốm':'10pF - 100nF','Tụ hoá':'1µF - 470µF','Điện áp':'16-50V'},['tu-dien','bo-kit']),
-  P(20,'thu-dong','Bộ LED 5mm 5 màu – 500 chiếc','KIT-LED-500','Everlight',59000,72000,110,4.5,183,'','led','','LED đơn 5mm đủ đỏ, vàng, xanh lá, xanh dương và trắng, độ sáng cao.',{'Kích thước':'5mm','Điện áp':'2-3.4V','Dòng':'20mA','Số lượng':'500 chiếc'},['led']),
+    {
+      id: 'vga-arc-b580', cat: 'vga', brand: 'ASRock', name: 'ASRock Intel Arc B580 Challenger 12GB OC', price: 7290000, old: 7990000, added: '2026-05-06', stock: 8,
+      watt: 190, specs: { 'Bộ nhớ': '12 GB GDDR6', 'Nhân đồ hoạ': 'Intel Arc B580', 'Công suất': '190 W', 'Nguồn đề nghị': '600 W', 'Cổng xuất hình': 'HDMI, 3 × DisplayPort' }
+    },
+    {
+      id: 'vga-rtx5060-dual', cat: 'vga', brand: 'ASUS', name: 'ASUS Dual GeForce RTX 5060 8GB', price: 8490000, added: '2026-10-19', isNew: true, stock: 16,
+      watt: 145, specs: { 'Bộ nhớ': '8 GB GDDR7', 'Nhân đồ hoạ': 'GeForce RTX 5060', 'Công suất': '145 W', 'Nguồn đề nghị': '550 W', 'Cổng xuất hình': 'HDMI, 3 × DisplayPort' }
+    },
+    {
+      id: 'vga-rx9060xt-pulse', cat: 'vga', brand: 'Sapphire', name: 'Sapphire Pulse Radeon RX 9060 XT 16GB', price: 10990000, added: '2026-10-28', isNew: true, stock: 12,
+      watt: 160, specs: { 'Bộ nhớ': '16 GB GDDR6', 'Nhân đồ hoạ': 'Radeon RX 9060 XT', 'Công suất': '160 W', 'Nguồn đề nghị': '550 W', 'Cổng xuất hình': 'HDMI, 2 × DisplayPort' }
+    },
+    {
+      id: 'vga-rtx5060ti-ventus', cat: 'vga', brand: 'MSI', name: 'MSI GeForce RTX 5060 Ti 16G Ventus 2X OC', price: 12990000, old: 13990000, added: '2026-08-13', flash: true, stock: 10,
+      watt: 180, specs: { 'Bộ nhớ': '16 GB GDDR7', 'Nhân đồ hoạ': 'GeForce RTX 5060 Ti', 'Công suất': '180 W', 'Nguồn đề nghị': '600 W', 'Cổng xuất hình': 'HDMI, 3 × DisplayPort' }
+    },
+    {
+      id: 'vga-rtx5070-windforce', cat: 'vga', brand: 'Gigabyte', name: 'Gigabyte GeForce RTX 5070 Windforce OC 12G', price: 16990000, old: 17990000, added: '2026-07-22', stock: 7,
+      watt: 250, specs: { 'Bộ nhớ': '12 GB GDDR7', 'Nhân đồ hoạ': 'GeForce RTX 5070', 'Công suất': '250 W', 'Nguồn đề nghị': '650 W', 'Cổng xuất hình': 'HDMI, 3 × DisplayPort' }
+    },
+    {
+      id: 'vga-rx9070xt-pulse', cat: 'vga', brand: 'Sapphire', name: 'Sapphire Pulse Radeon RX 9070 XT 16GB', price: 19990000, old: 21490000, added: '2026-06-25', stock: 6,
+      watt: 304, specs: { 'Bộ nhớ': '16 GB GDDR6', 'Nhân đồ hoạ': 'Radeon RX 9070 XT', 'Công suất': '304 W', 'Nguồn đề nghị': '750 W', 'Cổng xuất hình': 'HDMI, 2 × DisplayPort' }
+    },
+    {
+      id: 'vga-rtx5070ti-tuf', cat: 'vga', brand: 'ASUS', name: 'ASUS TUF Gaming GeForce RTX 5070 Ti 16GB', price: 25990000, added: '2026-11-06', isNew: true, stock: 5,
+      watt: 300, specs: { 'Bộ nhớ': '16 GB GDDR7', 'Nhân đồ hoạ': 'GeForce RTX 5070 Ti', 'Công suất': '300 W', 'Nguồn đề nghị': '750 W', 'Cổng xuất hình': '2 × HDMI, 3 × DisplayPort' }
+    },
+    {
+      id: 'vga-rtx5080-trio', cat: 'vga', brand: 'MSI', name: 'MSI GeForce RTX 5080 16G Gaming Trio OC', price: 36990000, added: '2026-09-15', stock: 0,
+      watt: 360, specs: { 'Bộ nhớ': '16 GB GDDR7', 'Nhân đồ hoạ': 'GeForce RTX 5080', 'Công suất': '360 W', 'Nguồn đề nghị': '850 W', 'Cổng xuất hình': 'HDMI, 3 × DisplayPort' }
+    },
 
-  P(21,'module','Module nguồn hạ áp LM2596 DC-DC 3A','LM2596-MODULE','Generic',28000,35000,400,4.6,398,'','module','#1E4FA3','Mạch giảm áp DC-DC điều chỉnh được, hiệu suất cao.',{'Điện áp vào':'4-35V','Điện áp ra':'1.25-30V','Dòng ra':'3A','Hiệu suất':'92%'},['nguon','buck']),
-  P(22,'module','Module Relay 5V 4 kênh cách ly quang','RELAY-4CH-5V','Songle',55000,null,130,4.5,214,'','module','#0B6B52','Điều khiển tải AC/DC lên tới 10A, kích mức thấp, có opto cách ly.',{'Số kênh':'4','Điện áp cuộn':'5V','Tải tối đa':'10A 250VAC','Kích mức':'Thấp'},['relay']),
-  P(23,'module','Driver động cơ L298N 2A (2 kênh)','L298N-MODULE','ST',42000,null,170,4.4,376,'','module','#B3262B','Điều khiển hai động cơ DC hoặc một động cơ bước.',{'Điện áp':'5-35V','Dòng':'2A/kênh','Số kênh':'2'},['driver','dong-co']),
-  P(24,'module','Màn hình OLED 0.96 inch I2C 128x64','OLED-096-I2C','Generic',65000,78000,240,4.7,455,'Bán chạy','module','#1a1f26','Màn OLED SSD1306 độ tương phản cao, chỉ cần 4 dây kết nối.',{'Kích thước':'0.96 inch','Độ phân giải':'128 x 64','Driver':'SSD1306','Giao tiếp':'I2C','Điện áp':'3.3-5V'},['oled','man-hinh']),
+    {
+      id: 'ssd-nv3-1tb', cat: 'storage', brand: 'Kingston', name: 'SSD Kingston NV3 1TB M.2 NVMe', price: 1590000, old: 1890000, added: '2026-06-09', flash: true, stock: 40,
+      specs: { 'Dung lượng': '1 TB', 'Chuẩn': 'M.2 2280, PCIe 4.0', 'Tốc độ đọc': '6.000 MB/s', 'Tốc độ ghi': '4.000 MB/s' }
+    },
+    {
+      id: 'ssd-990evo-plus-1tb', cat: 'storage', brand: 'Samsung', name: 'SSD Samsung 990 EVO Plus 1TB M.2 NVMe', price: 2290000, added: '2026-07-18', stock: 22,
+      specs: { 'Dung lượng': '1 TB', 'Chuẩn': 'M.2 2280, PCIe 4.0', 'Tốc độ đọc': '7.250 MB/s', 'Tốc độ ghi': '6.300 MB/s' }
+    },
+    {
+      id: 'ssd-sn850x-1tb', cat: 'storage', brand: 'WD', name: 'SSD WD Black SN850X 1TB M.2 NVMe', price: 2590000, added: '2026-04-11', stock: 15,
+      specs: { 'Dung lượng': '1 TB', 'Chuẩn': 'M.2 2280, PCIe 4.0', 'Tốc độ đọc': '7.300 MB/s', 'Tốc độ ghi': '6.300 MB/s' }
+    },
+    {
+      id: 'ssd-t500-2tb', cat: 'storage', brand: 'Crucial', name: 'SSD Crucial T500 2TB M.2 NVMe', price: 3990000, added: '2026-10-22', isNew: true, stock: 11,
+      specs: { 'Dung lượng': '2 TB', 'Chuẩn': 'M.2 2280, PCIe 4.0', 'Tốc độ đọc': '7.400 MB/s', 'Tốc độ ghi': '7.000 MB/s' }
+    },
+    {
+      id: 'ssd-990pro-2tb', cat: 'storage', brand: 'Samsung', name: 'SSD Samsung 990 Pro 2TB M.2 NVMe', price: 4990000, old: 5690000, added: '2026-05-27', stock: 9,
+      specs: { 'Dung lượng': '2 TB', 'Chuẩn': 'M.2 2280, PCIe 4.0', 'Tốc độ đọc': '7.450 MB/s', 'Tốc độ ghi': '6.900 MB/s' }
+    },
+    {
+      id: 'ssd-9100pro-1tb', cat: 'storage', brand: 'Samsung', name: 'SSD Samsung 9100 Pro 1TB M.2 NVMe PCIe 5.0', price: 4490000, added: '2026-11-05', isNew: true, stock: 6,
+      specs: { 'Dung lượng': '1 TB', 'Chuẩn': 'M.2 2280, PCIe 5.0', 'Tốc độ đọc': '14.700 MB/s', 'Tốc độ ghi': '13.300 MB/s' }
+    },
+    {
+      id: 'hdd-barracuda-2tb', cat: 'storage', brand: 'Seagate', name: 'HDD Seagate BarraCuda 2TB 3.5 inch', price: 1590000, added: '2026-03-04', art: 'hdd', stock: 19, warranty: 24,
+      specs: { 'Dung lượng': '2 TB', 'Chuẩn': '3.5 inch, SATA III', 'Tốc độ quay': '7.200 vòng/phút', 'Bộ nhớ đệm': '256 MB' }
+    },
+    {
+      id: 'hdd-wd-blue-4tb', cat: 'storage', brand: 'WD', name: 'HDD WD Blue 4TB 3.5 inch', price: 2390000, added: '2026-03-04', art: 'hdd', stock: 12, warranty: 24,
+      specs: { 'Dung lượng': '4 TB', 'Chuẩn': '3.5 inch, SATA III', 'Tốc độ quay': '5.400 vòng/phút', 'Bộ nhớ đệm': '256 MB' }
+    },
 
-  P(25,'dung-cu','Mỏ hàn điều chỉnh nhiệt độ 60W 200-450°C','SOLDER-60W','Hakko',259000,299000,50,4.8,167,'','iron','','Mỏ hàn có núm chỉnh nhiệt, đầu hàn gốm thay thế được, nóng nhanh 30 giây.',{'Công suất':'60W','Nhiệt độ':'200-450°C','Điện áp':'220V','Dây':'1.2m'},['mo-han']),
-  P(26,'dung-cu','Đồng hồ vạn năng số DT9205A','DT9205A','Victor',320000,null,35,4.7,142,'','meter','','Đo điện áp AC/DC, dòng, điện trở, tụ, diode, thông mạch. Màn hình LCD lớn.',{'Điện áp DC':'200mV - 1000V','Dòng DC':'200µA - 10A','Điện trở':'200Ω - 200MΩ','Pin':'9V'},['dong-ho']),
-  P(27,'dung-cu','Breadboard 830 lỗ MB-102','MB-102-830','Generic',42000,null,280,4.6,290,'','breadboard','','Bo cắm thử 830 lỗ, có rãnh nguồn hai bên, dính đế.',{'Số lỗ':'830','Kích thước':'165 x 55 mm','Khoảng cách':'2.54 mm'},['breadboard']),
-  P(28,'dung-cu','Bộ dây jumper 120 sợi (đực-đực, đực-cái, cái-cái)','JUMPER-120','Generic',39000,45000,320,4.5,260,'','wires','','Dây cắm bo mạch 20cm, 3 kiểu đầu nối, nhiều màu dễ phân biệt.',{'Số lượng':'120 sợi','Chiều dài':'20cm','Kiểu':'M-M, M-F, F-F'},['jumper'])
-];
+    {
+      id: 'psu-pk550d', cat: 'psu', brand: 'DeepCool', name: 'Nguồn DeepCool PK550D 550W 80 Plus Bronze', price: 990000, added: '2026-02-26', stock: 25, warranty: 36,
+      capacity: 550, specs: { 'Công suất': '550 W', 'Chứng nhận': '80 Plus Bronze', 'Kiểu dây': 'Dây liền', 'Chuẩn': 'ATX' }
+    },
+    {
+      id: 'psu-a650bn', cat: 'psu', brand: 'MSI', name: 'Nguồn MSI MAG A650BN 650W 80 Plus Bronze', price: 1290000, old: 1490000, added: '2026-04-08', stock: 21,
+      capacity: 650, specs: { 'Công suất': '650 W', 'Chứng nhận': '80 Plus Bronze', 'Kiểu dây': 'Dây liền', 'Chuẩn': 'ATX' }
+    },
+    {
+      id: 'psu-rm750e', cat: 'psu', brand: 'Corsair', name: 'Nguồn Corsair RM750e 750W 80 Plus Gold', price: 2690000, added: '2026-06-30', stock: 13,
+      capacity: 750, specs: { 'Công suất': '750 W', 'Chứng nhận': '80 Plus Gold', 'Kiểu dây': 'Tháo rời hoàn toàn', 'Chuẩn': 'ATX 3.1, 12V-2×6' }
+    },
+    {
+      id: 'psu-mwe-gold-850', cat: 'psu', brand: 'Cooler Master', name: 'Nguồn Cooler Master MWE Gold 850 V2', price: 2890000, old: 3290000, added: '2026-05-14', stock: 10,
+      capacity: 850, specs: { 'Công suất': '850 W', 'Chứng nhận': '80 Plus Gold', 'Kiểu dây': 'Tháo rời hoàn toàn', 'Chuẩn': 'ATX' }
+    },
+    {
+      id: 'psu-focus-gx850', cat: 'psu', brand: 'Seasonic', name: 'Nguồn Seasonic Focus GX-850 ATX 3.1', price: 3490000, added: '2026-10-26', isNew: true, stock: 8, warranty: 120,
+      capacity: 850, specs: { 'Công suất': '850 W', 'Chứng nhận': '80 Plus Gold', 'Kiểu dây': 'Tháo rời hoàn toàn', 'Chuẩn': 'ATX 3.1, 12V-2×6' }
+    },
+    {
+      id: 'psu-rm1000x', cat: 'psu', brand: 'Corsair', name: 'Nguồn Corsair RM1000x 1000W 80 Plus Gold', price: 4690000, added: '2026-08-01', stock: 5, warranty: 120,
+      capacity: 1000, specs: { 'Công suất': '1000 W', 'Chứng nhận': '80 Plus Gold', 'Kiểu dây': 'Tháo rời hoàn toàn', 'Chuẩn': 'ATX 3.1, 12V-2×6' }
+    },
 
+    {
+      id: 'case-air-903-max', cat: 'case', brand: 'Montech', name: 'Vỏ case Montech Air 903 Max', price: 1690000, old: 1890000, added: '2026-05-09', stock: 14,
+      specs: { 'Kích thước': 'Mid Tower', 'Hỗ trợ mainboard': 'ATX, Micro-ATX, Mini-ITX', 'Quạt kèm theo': '4 quạt', 'Mặt hông': 'Kính cường lực' }
+    },
+    {
+      id: 'case-ch560', cat: 'case', brand: 'DeepCool', name: 'Vỏ case DeepCool CH560', price: 1990000, old: 2290000, added: '2026-06-12', stock: 11,
+      specs: { 'Kích thước': 'Mid Tower', 'Hỗ trợ mainboard': 'ATX, Micro-ATX, Mini-ITX', 'Quạt kèm theo': '4 quạt', 'Mặt hông': 'Kính cường lực' }
+    },
+    {
+      id: 'case-4000d-airflow', cat: 'case', brand: 'Corsair', name: 'Vỏ case Corsair 4000D Airflow', price: 2290000, added: '2026-03-21', stock: 9,
+      specs: { 'Kích thước': 'Mid Tower', 'Hỗ trợ mainboard': 'ATX, Micro-ATX, Mini-ITX', 'Quạt kèm theo': '2 quạt', 'Mặt hông': 'Kính cường lực' }
+    },
+    {
+      id: 'case-h5-flow', cat: 'case', brand: 'NZXT', name: 'Vỏ case NZXT H5 Flow', price: 2390000, added: '2026-10-29', isNew: true, stock: 10,
+      specs: { 'Kích thước': 'Mid Tower gọn', 'Hỗ trợ mainboard': 'ATX, Micro-ATX, Mini-ITX', 'Quạt kèm theo': '2 quạt', 'Mặt hông': 'Kính cường lực' }
+    },
+    {
+      id: 'case-lancool-216', cat: 'case', brand: 'Lian Li', name: 'Vỏ case Lian Li Lancool 216', price: 2490000, added: '2026-07-07', stock: 7,
+      specs: { 'Kích thước': 'Mid Tower', 'Hỗ trợ mainboard': 'E-ATX, ATX, Micro-ATX', 'Quạt kèm theo': '2 quạt 160 mm, 1 quạt 140 mm', 'Mặt hông': 'Kính cường lực' }
+    },
+    {
+      id: 'case-o11-evo', cat: 'case', brand: 'Lian Li', name: 'Vỏ case Lian Li O11 Dynamic EVO', price: 4290000, added: '2026-08-28', stock: 2,
+      specs: { 'Kích thước': 'Mid Tower hai khoang', 'Hỗ trợ mainboard': 'E-ATX, ATX, Micro-ATX', 'Quạt kèm theo': 'Không', 'Mặt hông': 'Kính cường lực 2 mặt' }
+    },
 
-/* ===== ẢNH BANNER =====
-   Đặt file vào images/banners/ với đúng tên dưới đây. Chưa có file thì giữ nguyên nền màu mặc định.
-   hero      : ảnh bên phải trang chủ (khoảng 1040 x 840px)
-   bulk      : nền khối "Mua số lượng lớn" ở trang chủ (khoảng 1600 x 600px)
-   khuyenmai : nền đầu trang Khuyến mãi (khoảng 1920 x 500px)
-   gioithieu : nền đầu trang Giới thiệu (khoảng 1920 x 600px) */
-const BANNERS = {
-  hero: 'images/banners/hero.jpg',
-  bulk: 'images/banners/bulk.jpg',
-  khuyenmai: 'images/banners/khuyen-mai.jpg',
-  gioithieu: 'images/banners/gioi-thieu.jpg',
-  /* Banner mới ở trang chủ */
-  slide1: 'images/banners/slide-1.jpg', slide2: 'images/banners/slide-2.jpg', slide3: 'images/banners/slide-3.jpg',
-  mini1: 'images/banners/mini-1.jpg', mini2: 'images/banners/mini-2.jpg', mini3: 'images/banners/mini-3.jpg',
-  flash: 'images/banners/flash-sale.jpg', duo1: 'images/banners/duo-1.jpg', duo2: 'images/banners/duo-2.jpg'
+    {
+      id: 'cool-ak400', cat: 'cooler', brand: 'DeepCool', name: 'Tản nhiệt khí DeepCool AK400', price: 590000, old: 690000, added: '2026-03-28', flash: true, stock: 35,
+      specs: { 'Kiểu': 'Tản khí tháp đơn', 'Quạt': '1 × 120 mm', 'Chiều cao': '155 mm', 'Socket hỗ trợ': 'LGA1851, LGA1700, AM5, AM4' }
+    },
+    {
+      id: 'cool-pa120se', cat: 'cooler', brand: 'Thermalright', name: 'Tản nhiệt khí Thermalright Peerless Assassin 120 SE', price: 890000, added: '2026-05-02', stock: 18,
+      specs: { 'Kiểu': 'Tản khí tháp đôi', 'Quạt': '2 × 120 mm', 'Chiều cao': '155 mm', 'Socket hỗ trợ': 'LGA1851, LGA1700, AM5, AM4' }
+    },
+    {
+      id: 'cool-ak620', cat: 'cooler', brand: 'DeepCool', name: 'Tản nhiệt khí DeepCool AK620', price: 1490000, added: '2026-04-17', stock: 12,
+      specs: { 'Kiểu': 'Tản khí tháp đôi', 'Quạt': '2 × 120 mm', 'Chiều cao': '160 mm', 'Socket hỗ trợ': 'LGA1851, LGA1700, AM5, AM4' }
+    },
+    {
+      id: 'cool-lf3-360', cat: 'cooler', brand: 'Arctic', name: 'Tản nhiệt nước Arctic Liquid Freezer III 360', price: 2890000, old: 3290000, added: '2026-07-15', stock: 8, warranty: 72,
+      specs: { 'Kiểu': 'Tản nước AIO', 'Radiator': '360 mm', 'Quạt': '3 × 120 mm', 'Socket hỗ trợ': 'LGA1851, LGA1700, AM5, AM4' }
+    },
+    {
+      id: 'cool-kraken-240', cat: 'cooler', brand: 'NZXT', name: 'Tản nhiệt nước NZXT Kraken 240', price: 3190000, added: '2026-06-05', stock: 6, warranty: 72,
+      specs: { 'Kiểu': 'Tản nước AIO', 'Radiator': '240 mm', 'Quạt': '2 × 120 mm', 'Màn hình': 'LCD 1,54 inch' }
+    },
+    {
+      id: 'cool-h150i-link', cat: 'cooler', brand: 'Corsair', name: 'Tản nhiệt nước Corsair iCUE Link H150i RGB', price: 5490000, added: '2026-11-01', isNew: true, stock: 4, warranty: 72,
+      specs: { 'Kiểu': 'Tản nước AIO', 'Radiator': '360 mm', 'Quạt': '3 × 120 mm RGB', 'Socket hỗ trợ': 'LGA1851, LGA1700, AM5, AM4' }
+    },
+
+    {
+      id: 'mon-aoc-24g4', cat: 'monitor', brand: 'AOC', name: 'Màn hình AOC 24G4 23.8 inch FHD IPS 180Hz', price: 3290000, old: 3690000, added: '2026-06-20', flash: true, stock: 20, warranty: 36,
+      specs: { 'Kích thước': '23,8 inch', 'Độ phân giải': 'Full HD 1920 × 1080', 'Tấm nền': 'IPS', 'Tần số quét': '180 Hz', 'Cổng kết nối': 'HDMI, DisplayPort' }
+    },
+    {
+      id: 'mon-gb-g24f2', cat: 'monitor', brand: 'Gigabyte', name: 'Màn hình Gigabyte G24F 2 23.8 inch FHD IPS 165Hz', price: 3490000, added: '2026-04-25', stock: 13, warranty: 36,
+      specs: { 'Kích thước': '23,8 inch', 'Độ phân giải': 'Full HD 1920 × 1080', 'Tấm nền': 'IPS', 'Tần số quét': '165 Hz (ép xung 180 Hz)', 'Cổng kết nối': '2 × HDMI, DisplayPort' }
+    },
+    {
+      id: 'mon-asus-vg27aq3a', cat: 'monitor', brand: 'ASUS', name: 'Màn hình ASUS TUF Gaming VG27AQ3A 27 inch QHD 180Hz', price: 5990000, old: 6690000, added: '2026-07-29', stock: 9, warranty: 36,
+      specs: { 'Kích thước': '27 inch', 'Độ phân giải': 'QHD 2560 × 1440', 'Tấm nền': 'IPS', 'Tần số quét': '180 Hz', 'Cổng kết nối': '2 × HDMI, DisplayPort' }
+    },
+    {
+      id: 'mon-lg-27gr75q', cat: 'monitor', brand: 'LG', name: 'Màn hình LG UltraGear 27GR75Q-B 27 inch QHD 165Hz', price: 6490000, added: '2026-05-18', stock: 8,
+      specs: { 'Kích thước': '27 inch', 'Độ phân giải': 'QHD 2560 × 1440', 'Tấm nền': 'IPS', 'Tần số quét': '165 Hz', 'Cổng kết nối': '2 × HDMI, DisplayPort' }
+    },
+    {
+      id: 'mon-msi-274qrf', cat: 'monitor', brand: 'MSI', name: 'Màn hình MSI MAG 274QRF QD E2 27 inch QHD 180Hz', price: 7490000, added: '2026-10-23', isNew: true, stock: 7, warranty: 36,
+      specs: { 'Kích thước': '27 inch', 'Độ phân giải': 'QHD 2560 × 1440', 'Tấm nền': 'Rapid IPS, Quantum Dot', 'Tần số quét': '180 Hz', 'Cổng kết nối': '2 × HDMI, DisplayPort, USB-C' }
+    },
+    {
+      id: 'mon-dell-u2724d', cat: 'monitor', brand: 'Dell', name: 'Màn hình Dell UltraSharp U2724D 27 inch QHD 120Hz', price: 9990000, added: '2026-06-27', stock: 6, warranty: 36,
+      specs: { 'Kích thước': '27 inch', 'Độ phân giải': 'QHD 2560 × 1440', 'Tấm nền': 'IPS Black', 'Tần số quét': '120 Hz', 'Cổng kết nối': 'HDMI, DisplayPort, USB-C' }
+    },
+    {
+      id: 'mon-odyssey-g60sd', cat: 'monitor', brand: 'Samsung', name: 'Màn hình Samsung Odyssey OLED G6 G60SD 27 inch QHD 360Hz', price: 19990000, added: '2026-11-07', isNew: true, stock: 3,
+      specs: { 'Kích thước': '27 inch', 'Độ phân giải': 'QHD 2560 × 1440', 'Tấm nền': 'QD-OLED', 'Tần số quét': '360 Hz', 'Cổng kết nối': '2 × HDMI, DisplayPort' }
+    },
+
+    {
+      id: 'kb-dareu-ek87', cat: 'keyboard', brand: 'DareU', name: 'Bàn phím cơ DareU EK87', price: 590000, old: 690000, added: '2026-02-12', stock: 28,
+      specs: { 'Layout': 'TKL 87 phím', 'Kết nối': 'Có dây USB', 'Switch': 'DareU D-Switch', 'Đèn LED': 'Đa màu' }
+    },
+    {
+      id: 'kb-akko-3098b', cat: 'keyboard', brand: 'Akko', name: 'Bàn phím cơ Akko 3098B Multi-modes', price: 1790000, added: '2026-05-23', stock: 12,
+      specs: { 'Layout': '98 phím', 'Kết nối': 'USB-C, Bluetooth, 2.4 GHz', 'Switch': 'Akko CS, thay nóng được', 'Đèn LED': 'RGB' }
+    },
+    {
+      id: 'kb-corsair-k70-core', cat: 'keyboard', brand: 'Corsair', name: 'Bàn phím cơ Corsair K70 Core RGB', price: 2190000, added: '2026-10-25', isNew: true, stock: 10,
+      specs: { 'Layout': 'Full-size', 'Kết nối': 'Có dây USB', 'Switch': 'Corsair MLX Red', 'Đèn LED': 'RGB' }
+    },
+    {
+      id: 'kb-keychron-k8-pro', cat: 'keyboard', brand: 'Keychron', name: 'Bàn phím cơ Keychron K8 Pro', price: 2390000, added: '2026-07-01', stock: 9,
+      specs: { 'Layout': 'TKL 87 phím', 'Kết nối': 'USB-C, Bluetooth', 'Switch': 'Thay nóng được, hỗ trợ QMK/VIA', 'Đèn LED': 'RGB' }
+    },
+    {
+      id: 'kb-gpro-x-tkl', cat: 'keyboard', brand: 'Logitech', name: 'Bàn phím cơ Logitech G Pro X TKL Lightspeed', price: 4290000, old: 4890000, added: '2026-08-09', stock: 6,
+      specs: { 'Layout': 'TKL', 'Kết nối': 'Lightspeed 2.4 GHz, Bluetooth, USB-C', 'Switch': 'Logitech GX', 'Đèn LED': 'RGB' }
+    },
+    {
+      id: 'kb-blackwidow-v4-75', cat: 'keyboard', brand: 'Razer', name: 'Bàn phím cơ Razer BlackWidow V4 75%', price: 4490000, added: '2026-11-03', isNew: true, stock: 5,
+      specs: { 'Layout': '75%', 'Kết nối': 'Có dây USB-C', 'Switch': 'Razer Orange, thay nóng được', 'Đèn LED': 'RGB' }
+    },
+
+    {
+      id: 'mouse-g102', cat: 'mouse', brand: 'Logitech', name: 'Chuột Logitech G102 Lightsync', price: 390000, old: 450000, added: '2026-01-30', flash: true, stock: 50,
+      specs: { 'Kết nối': 'Có dây USB', 'Cảm biến': '8.000 DPI', 'Trọng lượng': '85 g', 'Đèn LED': 'RGB' }
+    },
+    {
+      id: 'mouse-rival-3', cat: 'mouse', brand: 'SteelSeries', name: 'Chuột SteelSeries Rival 3', price: 690000, added: '2026-03-11', stock: 22,
+      specs: { 'Kết nối': 'Có dây USB', 'Cảm biến': '8.500 CPI', 'Trọng lượng': '77 g', 'Đèn LED': 'RGB' }
+    },
+    {
+      id: 'mouse-deathadder-v3', cat: 'mouse', brand: 'Razer', name: 'Chuột Razer DeathAdder V3', price: 1690000, added: '2026-06-14', stock: 14,
+      specs: { 'Kết nối': 'Có dây USB', 'Cảm biến': 'Focus Pro 30K', 'Trọng lượng': '59 g', 'Đèn LED': 'Không' }
+    },
+    {
+      id: 'mouse-g502x-ls', cat: 'mouse', brand: 'Logitech', name: 'Chuột Logitech G502 X Lightspeed', price: 2890000, added: '2026-05-30', stock: 10,
+      specs: { 'Kết nối': 'Lightspeed 2.4 GHz', 'Cảm biến': 'HERO 25K', 'Trọng lượng': '102 g', 'Đèn LED': 'Không' }
+    },
+    {
+      id: 'mouse-superlight-2', cat: 'mouse', brand: 'Logitech', name: 'Chuột Logitech G Pro X Superlight 2', price: 3290000, old: 3690000, added: '2026-08-21', stock: 8,
+      specs: { 'Kết nối': 'Lightspeed 2.4 GHz', 'Cảm biến': 'HERO 2', 'Trọng lượng': '60 g', 'Đèn LED': 'Không' }
+    },
+    {
+      id: 'mouse-viper-v3-pro', cat: 'mouse', brand: 'Razer', name: 'Chuột Razer Viper V3 Pro', price: 3990000, added: '2026-10-31', isNew: true, stock: 6,
+      specs: { 'Kết nối': 'HyperSpeed 2.4 GHz', 'Cảm biến': 'Focus Pro 35K', 'Trọng lượng': '54 g', 'Đèn LED': 'Không' }
+    },
+
+    {
+      id: 'hs-blackshark-v2x', cat: 'headset', brand: 'Razer', name: 'Tai nghe Razer BlackShark V2 X', price: 990000, added: '2026-04-03', stock: 19,
+      specs: { 'Kết nối': 'Có dây 3.5 mm', 'Màng loa': '50 mm', 'Micro': 'Cardioid', 'Trọng lượng': '240 g' }
+    },
+    {
+      id: 'hs-hs55', cat: 'headset', brand: 'Corsair', name: 'Tai nghe Corsair HS55 Stereo', price: 1090000, added: '2026-10-20', isNew: true, stock: 15,
+      specs: { 'Kết nối': 'Có dây 3.5 mm', 'Màng loa': '50 mm', 'Micro': 'Gập để tắt tiếng', 'Trọng lượng': '273 g' }
+    },
+    {
+      id: 'hs-cloud-2', cat: 'headset', brand: 'HyperX', name: 'Tai nghe HyperX Cloud II', price: 1790000, old: 2190000, added: '2026-03-19', flash: true, stock: 17,
+      specs: { 'Kết nối': 'USB, 3.5 mm', 'Màng loa': '53 mm', 'Âm thanh': 'Giả lập 7.1', 'Micro': 'Tháo rời' }
+    },
+    {
+      id: 'hs-arctis-nova-7', cat: 'headset', brand: 'SteelSeries', name: 'Tai nghe SteelSeries Arctis Nova 7', price: 4290000, old: 4790000, added: '2026-07-25', stock: 7,
+      specs: { 'Kết nối': '2.4 GHz, Bluetooth', 'Màng loa': '40 mm', 'Micro': 'Thu gọn vào củ tai', 'Thời lượng pin': 'Khoảng 38 giờ' }
+    },
+    {
+      id: 'hs-gpro-x2', cat: 'headset', brand: 'Logitech', name: 'Tai nghe Logitech G Pro X 2 Lightspeed', price: 5490000, added: '2026-09-02', stock: 0,
+      specs: { 'Kết nối': 'Lightspeed 2.4 GHz, Bluetooth, 3.5 mm', 'Màng loa': '50 mm graphene', 'Micro': 'Tháo rời', 'Thời lượng pin': 'Khoảng 50 giờ' }
+    },
+
+    {
+      id: 'desk-z120', cat: 'desk', brand: 'QCMH', name: 'Bàn gaming chân chữ Z QCMH Z120', price: 1490000, old: 1790000, added: '2026-05-05', flash: true, stock: 16,
+      specs: { 'Mặt bàn': '120 × 60 cm', 'Chiều cao': '75 cm', 'Chất liệu': 'Gỗ MDF phủ vân carbon, khung thép', 'Tải trọng': '80 kg' }
+    },
+    {
+      id: 'desk-plain-120', cat: 'desk', brand: 'QCMH', name: 'Bàn gỗ cao su QCMH Plain 120', price: 1990000, added: '2026-10-18', isNew: true, stock: 12,
+      specs: { 'Mặt bàn': '120 × 60 cm', 'Chiều cao': '74 cm', 'Chất liệu': 'Gỗ cao su ghép, chân thép sơn tĩnh điện', 'Tải trọng': '100 kg' }
+    },
+    {
+      id: 'desk-corner-160', cat: 'desk', brand: 'QCMH', name: 'Bàn góc chữ L QCMH Corner 160', price: 2890000, added: '2026-06-22', stock: 7,
+      specs: { 'Mặt bàn': '160 × 120 cm (chữ L)', 'Chiều cao': '75 cm', 'Chất liệu': 'Gỗ MDF chống ẩm, khung thép', 'Tải trọng': '100 kg' }
+    },
+    {
+      id: 'desk-lift-140', cat: 'desk', brand: 'QCMH', name: 'Bàn nâng hạ điện QCMH Lift 140', price: 6990000, old: 8490000, added: '2026-08-15', stock: 9, warranty: 24,
+      specs: { 'Mặt bàn': '140 × 70 cm', 'Chiều cao': '72 – 118 cm', 'Động cơ': '2 động cơ, nhớ 4 vị trí', 'Tải trọng': '100 kg' }
+    },
+    {
+      id: 'desk-flexispot-e7', cat: 'desk', brand: 'FlexiSpot', name: 'Khung bàn nâng hạ FlexiSpot E7', price: 9990000, added: '2026-09-10', stock: 4, warranty: 60,
+      specs: { 'Mặt bàn phù hợp': '120 – 200 cm', 'Chiều cao': '58 – 123 cm', 'Động cơ': '2 động cơ, nhớ 4 vị trí', 'Tải trọng': '125 kg' }
+    },
+
+    {
+      id: 'chair-mesh-s', cat: 'chair', brand: 'QCMH', name: 'Ghế lưới văn phòng QCMH Mesh S', price: 1290000, added: '2026-10-17', isNew: true, stock: 20,
+      specs: { 'Kiểu ghế': 'Lưới lưng trung', 'Tay vịn': 'Cố định', 'Ngả lưng': 'Đến 115°', 'Tải trọng': '110 kg' }
+    },
+    {
+      id: 'chair-racer-g2', cat: 'chair', brand: 'QCMH', name: 'Ghế gaming QCMH Racer G2', price: 2590000, added: '2026-04-14', stock: 11,
+      specs: { 'Kiểu ghế': 'Gaming bọc da PU', 'Tay vịn': '2D', 'Ngả lưng': 'Đến 160°', 'Tải trọng': '120 kg' }
+    },
+    {
+      id: 'chair-sihoo-m57', cat: 'chair', brand: 'Sihoo', name: 'Ghế công thái học Sihoo M57', price: 3290000, old: 3690000, added: '2026-06-28', stock: 9, warranty: 24,
+      specs: { 'Kiểu ghế': 'Công thái học lưng lưới', 'Tay vịn': '3D', 'Ngả lưng': 'Đến 126°', 'Tải trọng': '150 kg' }
+    },
+    {
+      id: 'chair-ergo-m1', cat: 'chair', brand: 'QCMH', name: 'Ghế công thái học QCMH Ergo M1', price: 3490000, old: 4290000, added: '2026-07-20', flash: true, stock: 13, warranty: 24,
+      specs: { 'Kiểu ghế': 'Công thái học lưng lưới', 'Tay vịn': '4D', 'Ngả lưng': 'Đến 135°, khoá 4 nấc', 'Tải trọng': '130 kg' }
+    },
+    {
+      id: 'chair-tc100', cat: 'chair', brand: 'Corsair', name: 'Ghế gaming Corsair TC100 Relaxed', price: 5490000, added: '2026-05-16', stock: 5, warranty: 24,
+      specs: { 'Kiểu ghế': 'Gaming bọc vải', 'Tay vịn': '2D', 'Ngả lưng': 'Đến 160°', 'Tải trọng': '120 kg' }
+    },
+    {
+      id: 'chair-titan-evo', cat: 'chair', brand: 'Secretlab', name: 'Ghế gaming Secretlab Titan Evo Regular', price: 13990000, added: '2026-11-08', isNew: true, stock: 2, warranty: 36,
+      specs: { 'Kiểu ghế': 'Gaming, tựa lưng tích hợp', 'Tay vịn': '4D từ tính', 'Ngả lưng': 'Đến 165°', 'Tải trọng': '100 kg' }
+    }
+  ],
+
+  vouchers: [
+    { code: 'QCMH100', title: 'Giảm 100.000 ₫', desc: 'Cho đơn hàng từ 3.000.000 ₫', type: 'fixed', value: 100000, min: 3000000 },
+    {
+      code: 'LINHKIEN5', title: 'Giảm 5% linh kiện', desc: 'Tối đa 500.000 ₫, đơn từ 5.000.000 ₫', type: 'percent', value: 5, max: 500000, min: 5000000,
+      cats: ['cpu', 'mainboard', 'ram', 'vga', 'storage', 'psu', 'case', 'cooler']
+    },
+    {
+      code: 'GOCMAY10', title: 'Giảm 10% bàn & ghế', desc: 'Tối đa 400.000 ₫, đơn từ 1.500.000 ₫', type: 'percent', value: 10, max: 400000, min: 1500000,
+      cats: ['desk', 'chair']
+    },
+    { code: 'FREESHIP', title: 'Miễn phí giao hàng', desc: 'Giao tiêu chuẩn, đơn từ 500.000 ₫', type: 'ship', value: 0, min: 500000 }
+  ],
+
+  guides: [
+    {
+      id: 'chon-nguon', title: 'Chọn nguồn bao nhiêu watt là đủ?', date: '2026-11-05', cat: 'psu',
+      summary: 'Cộng công suất CPU và card màn hình, thêm phần còn lại của máy, rồi chừa dư khoảng 30%.',
+      body: [
+        'Hai linh kiện ăn điện nhiều nhất là CPU và card màn hình. Lấy công suất của hai món này cộng lại, thêm khoảng 100 W cho bo mạch chủ, RAM, ổ cứng và quạt, bạn có con số tiêu thụ khi máy chạy nặng.',
+        'Nguồn hoạt động êm và bền nhất khi tải ở mức 50 – 70%. Vì vậy hãy chọn nguồn có công suất cao hơn con số vừa tính khoảng 30%. Ví dụ máy tiêu thụ 500 W thì nguồn 650 – 750 W là hợp lý.'
+      ],
+      tips: ['Card đời mới dùng đầu 12V-2×6: ưu tiên nguồn chuẩn ATX 3.x để không phải dùng cáp chuyển.', 'Chứng nhận 80 Plus Gold tiết kiệm điện hơn Bronze khi máy bật nhiều giờ mỗi ngày.', 'Trang Build PC của QCMH tự ước tính công suất và báo khi nguồn bạn chọn bị thiếu.']
+    },
+    {
+      id: 'chon-bus-ram', title: 'DDR5 6000 hay 6400: chọn bus RAM nào?', date: '2026-10-29', cat: 'ram',
+      summary: 'Với Ryzen đời 7000 và 9000, bộ 6000 MHz CL30 là điểm cân bằng giữa hiệu năng và độ ổn định.',
+      body: [
+        'Bus cao hơn không phải lúc nào cũng nhanh hơn. Trên nền tảng AM5, bộ kit DDR5 6000 MHz CL30 thường chạy ổn định ngay khi bật EXPO, còn các bộ bus cao hơn có thể cần chỉnh tay.',
+        'Nền tảng Intel LGA1851 chịu bus cao tốt hơn, nên bộ 6400 MHz trở lên có ý nghĩa nếu bo mạch chủ của bạn hỗ trợ. Dù chọn bus nào, hãy lắp 2 thanh để chạy kênh đôi.'
+      ],
+      tips: ['Sau khi lắp, vào BIOS bật XMP hoặc EXPO, nếu không RAM chỉ chạy ở bus mặc định.', 'Chơi game và làm việc văn phòng: 32 GB là đủ dùng lâu dài.', 'Dựng phim 4K, chạy máy ảo: cân nhắc 64 GB.']
+    },
+    {
+      id: 'am5-hay-lga1851', title: 'AM5 hay LGA1851: chọn nền tảng nào cho bộ máy mới?', date: '2026-10-21', cat: 'cpu',
+      summary: 'Hai nền tảng đều dùng DDR5. Khác biệt nằm ở dòng CPU bạn nhắm tới và kế hoạch nâng cấp sau này.',
+      body: [
+        'Socket quyết định bạn lắp được CPU nào. AM5 dùng cho AMD Ryzen 7000 và 9000, trong đó các mẫu X3D có bộ nhớ đệm lớn rất mạnh khi chơi game. LGA1851 dùng cho Intel Core Ultra 200S, mạnh ở các tác vụ đa nhân.',
+        'Cả hai đều chỉ dùng RAM DDR5, nên phần RAM bạn mua hôm nay vẫn dùng lại được khi đổi CPU cùng socket.'
+      ],
+      tips: ['Chủ yếu chơi game: xem các mẫu Ryzen X3D trên AM5.', 'Dựng phim, render, lập trình biên dịch nhiều: xem Core Ultra 7, Ultra 9 hoặc Ryzen 9.', 'Ngân sách thấp: LGA1700 với Core i5 đời 14 và bo mạch DDR4 vẫn là lựa chọn tiết kiệm.']
+    },
+    {
+      id: 'vram-8gb', title: 'Card 8 GB còn đủ chơi game Full HD?', date: '2026-10-12', cat: 'vga',
+      summary: 'Đủ cho phần lớn game ở Full HD, nhưng một số tựa mới cần hạ chất lượng texture.',
+      body: [
+        'Ở độ phân giải Full HD, card 8 GB vẫn chạy tốt đa số game eSports và game ra mắt vài năm gần đây. Với các tựa game mới có texture nặng, bạn có thể phải hạ một nấc thiết lập để tránh giật.',
+        'Nếu bạn định chơi ở QHD hoặc muốn dùng card trong nhiều năm, bản 12 GB hoặc 16 GB sẽ đỡ phải hạ thiết lập về sau.'
+      ],
+      tips: ['Full HD, game eSports: card 8 GB là đủ.', 'QHD hoặc bật ray tracing: nên từ 12 GB.', 'Làm đồ hoạ 3D, chạy mô hình AI trên máy: ưu tiên 16 GB.']
+    },
+    {
+      id: 'ban-nang-ha', title: 'Bàn nâng hạ: cần xem gì trước khi mua?', date: '2026-10-03', cat: 'desk',
+      summary: 'Xem số động cơ, dải chiều cao, tải trọng và độ rung khi nâng lên mức cao nhất.',
+      body: [
+        'Bàn 2 động cơ nâng êm và chịu tải tốt hơn bàn 1 động cơ, đáng tiền nếu bạn đặt cả thùng máy lên mặt bàn. Dải chiều cao cần đủ thấp khi ngồi và đủ cao khi đứng: hãy đo chiều cao khuỷu tay của bạn ở cả hai tư thế.',
+        'Mặt bàn sâu 70 cm trở lên giúp đặt màn hình 27 inch ở khoảng cách dễ chịu cho mắt.'
+      ],
+      tips: ['Tính tổng cân nặng màn hình, thùng máy, tay treo: nên dưới 70% tải trọng của bàn.', 'Bộ điều khiển có nhớ vị trí giúp đổi tư thế chỉ bằng 1 lần bấm.', 'Chừa dây nguồn và dây màn hình đủ dài cho lúc bàn ở mức cao nhất.']
+    },
+    {
+      id: 'chinh-ghe', title: 'Chỉnh ghế công thái học đúng tư thế trong 5 bước', date: '2026-09-24', cat: 'chair',
+      summary: 'Chỉnh theo thứ tự từ dưới lên: chiều cao, độ sâu đệm, tựa lưng, tay vịn, rồi tới tựa đầu.',
+      body: [
+        'Ghế tốt vẫn gây mỏi nếu chỉnh sai. Hãy chỉnh theo thứ tự từ dưới lên, mỗi bước chỉ mất vài giây.'
+      ],
+      steps: ['Chiều cao: hai bàn chân đặt phẳng trên sàn, đầu gối gập khoảng 90°.', 'Độ sâu đệm ngồi: chừa 2 – 3 ngón tay giữa mép đệm và khoeo chân.', 'Tựa lưng: phần đỡ thắt lưng nằm đúng chỗ cong của lưng dưới.', 'Tay vịn: ngang mặt bàn, vai thả lỏng, khuỷu tay gập khoảng 90°.', 'Tựa đầu: chạm nhẹ gáy khi bạn ngả người ra sau.']
+    }
+  ],
+
+  faqs: [
+    { q: 'Bao lâu thì nhận được hàng?', a: 'Đơn nội thành TP. Hồ Chí Minh và Hà Nội: giao hoả tốc trong 2 – 4 giờ, giao tiêu chuẩn trong ngày hoặc ngày hôm sau. Các tỉnh thành khác: 2 – 4 ngày làm việc.' },
+    { q: 'Có được kiểm tra hàng trước khi thanh toán không?', a: 'Có. Bạn được mở hộp kiểm tra ngoại quan, tem và số serial cùng nhân viên giao hàng trước khi thanh toán.' },
+    { q: 'Mua đủ bộ PC có được lắp ráp không?', a: 'Có. Khi mua đủ CPU, bo mạch chủ, RAM, nguồn và vỏ case tại QCMH, kỹ thuật viên lắp ráp, đi dây và cài hệ điều hành bản dùng thử miễn phí.' },
+    { q: 'QCMH có hỗ trợ trả góp không?', a: 'Có. Trả góp 0% lãi suất qua thẻ tín dụng cho đơn từ 3.000.000 ₫, kỳ hạn 3, 6 hoặc 12 tháng. Chọn “Trả góp qua thẻ” ở bước thanh toán, nhân viên sẽ gọi lại để hướng dẫn.' },
+    { q: 'Đổi trả thế nào nếu sản phẩm lỗi?', a: 'Trong 7 ngày đầu, sản phẩm lỗi do nhà sản xuất được đổi mới cùng loại. Sau 7 ngày, sản phẩm được bảo hành theo thời hạn ghi trên trang sản phẩm.' },
+    { q: 'Có xuất hoá đơn VAT cho công ty không?', a: 'Có. Hãy ghi thông tin xuất hoá đơn vào ô ghi chú khi đặt hàng. Hoá đơn điện tử được gửi qua email trong 24 giờ sau khi giao hàng.' }
+  ],
+
+  provinces: ['An Giang', 'Bắc Ninh', 'Cà Mau', 'Cao Bằng', 'Cần Thơ', 'Đà Nẵng', 'Đắk Lắk', 'Điện Biên', 'Đồng Nai', 'Đồng Tháp', 'Gia Lai', 'Hà Nội', 'Hà Tĩnh', 'Hải Phòng', 'TP. Hồ Chí Minh', 'Huế', 'Hưng Yên', 'Khánh Hòa', 'Lai Châu', 'Lạng Sơn', 'Lào Cai', 'Lâm Đồng', 'Nghệ An', 'Ninh Bình', 'Phú Thọ', 'Quảng Ngãi', 'Quảng Ninh', 'Quảng Trị', 'Sơn La', 'Tây Ninh', 'Thái Nguyên', 'Thanh Hóa', 'Tuyên Quang', 'Vĩnh Long']
 };
-
-/* Chỉ dùng banner khi file thật sự tồn tại (nếu không giữ nguyên thiết kế mặc định) */
-function loadBanner(key, onLoad) {
-  const img = new Image();
-  img.onload = () => onLoad(BANNERS[key]);
-  img.src = BANNERS[key];
-}
-/* Đặt banner làm ảnh nền, phủ lớp màu để chữ trắng vẫn dễ đọc */
-function bannerBackground(el, key, overlay) {
-  if (!el) return;
-  loadBanner(key, src => {
-    el.style.backgroundImage = `linear-gradient(${overlay || 'rgba(7,57,44,.82)'}, ${overlay || 'rgba(7,57,44,.82)'}), url("${src}")`;
-    el.style.backgroundSize = 'cover'; el.style.backgroundPosition = 'center';
-  });
-}
-
-
-/* Bảng giá theo số lượng (dành cho khách mua sỉ) */
-function priceTiers(p) {
-  return [
-    { qty: '1 - 9', price: p.price },
-    { qty: '10 - 49', price: Math.round(p.price * 0.95 / 500) * 500 },
-    { qty: '50 - 199', price: Math.round(p.price * 0.90 / 500) * 500 },
-    { qty: '200+', price: Math.round(p.price * 0.85 / 500) * 500 }
-  ];
-}
-
-/* ---------- Hàm tiện ích ---------- */
-const vnd = n => n.toLocaleString('vi-VN') + 'đ';
-const getProduct = id => PRODUCTS.find(p => p.id === Number(id));
-const catName = slug => (CATEGORIES.find(c => c.slug === slug) || {}).name || '';
-const stars = r => '★'.repeat(Math.round(r)) + '☆'.repeat(5 - Math.round(r));
-/* ===== ẢNH THẬT CỦA SẢN PHẨM =====
-   Bỏ ảnh vào thư mục images/ rồi khai báo ở đây theo id sản phẩm.
-   Ảnh đầu tiên là ảnh đại diện (hiện ở danh sách), các ảnh còn lại hiện ở trang chi tiết.
-   Chưa có file ảnh nào thì web tự hiển thị ảnh SVG minh hoạ, nên có thể thay dần từng ảnh. */
-const PHOTOS = {
-  1: ['images/products/esp32-s3-devkitc-1-1.jpg', 'images/products/esp32-s3-devkitc-1-2.jpg', 'images/products/esp32-s3-devkitc-1-3.jpg'], // Kit phát triển ESP32-S3 DevKitC-1 N8R8
-  2: ['images/products/a000066-1.jpg', 'images/products/a000066-2.jpg', 'images/products/a000066-3.jpg'], // Arduino UNO R3 chính hãng (ATmega328P)
-  3: ['images/products/rpi-pico-w-1.jpg', 'images/products/rpi-pico-w-2.jpg', 'images/products/rpi-pico-w-3.jpg'], // Raspberry Pi Pico W (RP2040 + Wi-Fi)
-  4: ['images/products/stm32f103c8t6-1.jpg', 'images/products/stm32f103c8t6-2.jpg', 'images/products/stm32f103c8t6-3.jpg'], // STM32F103C8T6 Blue Pill
-  5: ['images/products/nodemcu-v3-1.jpg', 'images/products/nodemcu-v3-2.jpg', 'images/products/nodemcu-v3-3.jpg'], // NodeMCU ESP8266 V3 CH340
-  6: ['images/products/rpi5-8gb-1.jpg', 'images/products/rpi5-8gb-2.jpg', 'images/products/rpi5-8gb-3.jpg'], // Raspberry Pi 5 – 8GB RAM
-  7: ['images/products/dht22-am2302-1.jpg', 'images/products/dht22-am2302-2.jpg', 'images/products/dht22-am2302-3.jpg'], // Cảm biến nhiệt độ độ ẩm DHT22 (AM2302)
-  8: ['images/products/hc-sr04-1.jpg', 'images/products/hc-sr04-2.jpg', 'images/products/hc-sr04-3.jpg'], // Cảm biến siêu âm HC-SR04
-  9: ['images/products/mpu-6050-gy521-1.jpg', 'images/products/mpu-6050-gy521-2.jpg', 'images/products/mpu-6050-gy521-3.jpg'], // Cảm biến gia tốc và con quay MPU-6050 GY-521
-  10: ['images/products/mq-2-1.jpg', 'images/products/mq-2-2.jpg', 'images/products/mq-2-3.jpg'], // Cảm biến khí gas MQ-2
-  11: ['images/products/bme280-3v3-1.jpg', 'images/products/bme280-3v3-2.jpg', 'images/products/bme280-3v3-3.jpg'], // Cảm biến áp suất BME280 (I2C/SPI)
-  12: ['images/products/hc-sr501-1.jpg', 'images/products/hc-sr501-2.jpg', 'images/products/hc-sr501-3.jpg'], // Cảm biến chuyển động PIR HC-SR501
-  13: ['images/products/lm358p-5pcs-1.jpg', 'images/products/lm358p-5pcs-2.jpg', 'images/products/lm358p-5pcs-3.jpg'], // IC khuếch đại thuật toán LM358P DIP-8 (gói 5 con)
-  14: ['images/products/ne555p-10pcs-1.jpg', 'images/products/ne555p-10pcs-2.jpg', 'images/products/ne555p-10pcs-3.jpg'], // IC định thời NE555P DIP-8 (gói 10 con)
-  15: ['images/products/atmega328p-pu-1.jpg', 'images/products/atmega328p-pu-2.jpg', 'images/products/atmega328p-pu-3.jpg'], // Vi điều khiển ATmega328P-PU DIP-28
-  16: ['images/products/ams1117-3-3-10pcs-1.jpg', 'images/products/ams1117-3-3-10pcs-2.jpg', 'images/products/ams1117-3-3-10pcs-3.jpg'], // IC ổn áp AMS1117-3.3V SOT-223 (gói 10 con)
-  17: ['images/products/74hc595n-5pcs-1.jpg', 'images/products/74hc595n-5pcs-2.jpg', 'images/products/74hc595n-5pcs-3.jpg'], // IC ghi dịch 74HC595N DIP-16 (gói 5 con)
-  18: ['images/products/kit-res-600-1.jpg', 'images/products/kit-res-600-2.jpg', 'images/products/kit-res-600-3.jpg'], // Bộ điện trở 1/4W 1% – 600 chiếc, 30 giá trị
-  19: ['images/products/kit-cap-500-1.jpg', 'images/products/kit-cap-500-2.jpg', 'images/products/kit-cap-500-3.jpg'], // Bộ tụ gốm và tụ hoá 500 chiếc
-  20: ['images/products/kit-led-500-1.jpg', 'images/products/kit-led-500-2.jpg', 'images/products/kit-led-500-3.jpg'], // Bộ LED 5mm 5 màu – 500 chiếc
-  21: ['images/products/lm2596-module-1.jpg', 'images/products/lm2596-module-2.jpg', 'images/products/lm2596-module-3.jpg'], // Module nguồn hạ áp LM2596 DC-DC 3A
-  22: ['images/products/relay-4ch-5v-1.jpg', 'images/products/relay-4ch-5v-2.jpg', 'images/products/relay-4ch-5v-3.jpg'], // Module Relay 5V 4 kênh cách ly quang
-  23: ['images/products/l298n-module-1.jpg', 'images/products/l298n-module-2.jpg', 'images/products/l298n-module-3.jpg'], // Driver động cơ L298N 2A (2 kênh)
-  24: ['images/products/oled-096-i2c-1.jpg', 'images/products/oled-096-i2c-2.jpg', 'images/products/oled-096-i2c-3.jpg'], // Màn hình OLED 0.96 inch I2C 128x64
-  25: ['images/products/solder-60w-1.jpg', 'images/products/solder-60w-2.jpg', 'images/products/solder-60w-3.jpg'], // Mỏ hàn điều chỉnh nhiệt độ 60W 200-450°C
-  26: ['images/products/dt9205a-1.jpg', 'images/products/dt9205a-2.jpg', 'images/products/dt9205a-3.jpg'], // Đồng hồ vạn năng số DT9205A
-  27: ['images/products/mb-102-830-1.jpg', 'images/products/mb-102-830-2.jpg', 'images/products/mb-102-830-3.jpg'], // Breadboard 830 lỗ MB-102
-  28: ['images/products/jumper-120-1.jpg', 'images/products/jumper-120-2.jpg', 'images/products/jumper-120-3.jpg'], // Bộ dây jumper 120 sợi (đực-đực, đực-cái, cái-cái)
-};
-const productPhotos = p => (PHOTOS[p.id] && PHOTOS[p.id].length ? PHOTOS[p.id] : null);
-const productImg = (p, rot) => { const ph = productPhotos(p); return ph ? ph[0] : productImage(p.img, p.color, rot || 0); };
-
-/* Thẻ sản phẩm dùng chung */
-function productCard(p) {
-  const off = p.old ? Math.round((1 - p.price / p.old) * 100) : 0;
-  const tag = p.stock === 0 ? '' : p.badge ? `<span class="tag ${p.badge === 'Mới' ? 'new' : ''}">${p.badge}</span>` : (off >= 15 ? `<span class="tag sale">-${off}%</span>` : '');
-  const st = p.stock === 0 ? '<span class="stock out">Hết hàng</span>' : p.stock < 20 ? `<span class="stock low">Chỉ còn ${p.stock}</span>` : '<span class="stock in">Còn hàng</span>';
-  return `<article class="pcard">
-    <div class="pcard-tools"><button data-wish="${p.id}" class="${List.has('wish', p.id) ? 'on' : ''}" aria-label="Yêu thích" title="Yêu thích">♥</button><button data-cmp="${p.id}" class="${List.has('cmp', p.id) ? 'on' : ''}" aria-label="So sánh" title="So sánh">⇄</button></div>
-    <a class="pcard-img" href="chi-tiet.html?id=${p.id}" aria-label="${p.name}">${tag}<img src="${productImg(p)}" alt="${p.name}" loading="lazy" width="400" height="400"></a>
-    <div class="pcard-body">
-      <span class="pcard-brand">${p.brand}</span>
-      <h3><a href="chi-tiet.html?id=${p.id}">${p.name}</a></h3>
-      <span class="sku mono">${p.sku}</span>
-      <div class="rating"><span class="stars" aria-hidden="true">${stars(p.rating)}</span><span>${p.rating} (${p.reviews})</span></div>
-      <div class="price-row"><span class="price">${vnd(p.price)}</span>${p.old ? `<span class="old">${vnd(p.old)}</span>` : ''}</div>
-      ${st}
-      <button class="btn btn-gold btn-sm" data-add="${p.id}" ${p.stock === 0 ? 'disabled' : ''}>${p.stock === 0 ? 'Tạm hết hàng' : 'Thêm vào giỏ'}</button>
-    </div></article>`;
-}
-
-/* Nếu file ảnh sản phẩm chưa có, tự thay bằng ảnh SVG minh hoạ */
-const PHOTO_FALLBACK = {};
-PRODUCTS.forEach(p => (PHOTOS[p.id] || []).forEach((src, i) => { PHOTO_FALLBACK[src] = productImage(p.img, p.color, [0, 12, -10, 90][i % 4]); }));
-document.addEventListener('error', e => {
-  const t = e.target;
-  if (t && t.tagName === 'IMG') { const fb = PHOTO_FALLBACK[t.getAttribute('src')]; if (fb) t.src = fb; }
-}, true);
