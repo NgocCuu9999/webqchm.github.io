@@ -370,7 +370,7 @@
     return '<div class="empty"><' + h + ' class="empty__title">' + title + '</' + h + '><p>' + text + '</p>' + (actionHtml || '') + '</div>';
   }
 
-  const LOGO = '<img class="logo__img" src="../img/logo/logo-full.png" alt="" width="447" height="112">';
+  const LOGO = '<img class="logo__img" src="../img/file ảnh logo/FILE LOGO ĐEN/logo-full.png" alt="" width="447" height="112">';
 
   const NAV = [
     { href: 'deals.html', label: 'Khuyến mãi', hot: true },
@@ -409,7 +409,7 @@
     '<a class="skip" href="#main">Bỏ qua, tới nội dung chính</a>' +
     '<div class="topbar on-board"><div class="wrap topbar__in">' +
       '<p>Hotline <a href="' + s.hotlineHref + '" translate="no">' + s.hotline + '</a><span class="topbar__hours"> (' + s.hours + ')</span></p>' +
-      '<nav aria-label="Liên kết nhanh"><a href="orders.html">Tra cứu đơn hàng</a><a href="warranty.html">Chính sách bảo hành</a><a href="contact.html#showroom">Hệ thống showroom</a></nav>' +
+      '<nav aria-label="Liên kết nhanh"><a href="about.html">Giới thiệu</a><a href="orders.html">Tra cứu đơn hàng</a><a href="warranty.html">Chính sách bảo hành</a><a href="contact.html#showroom">Hệ thống showroom</a></nav>' +
     '</div></div>' +
     '<header class="hdr on-board"><div class="wrap hdr__in">' +
       '<button class="hdr__burger" type="button" aria-label="Mở menu" data-open-drawer>' + icon('menu') + '</button>' +
@@ -471,6 +471,7 @@
           '<li><a href="contact.html#faq">Câu hỏi thường gặp</a></li>' +
         '</ul></div>' +
         '<div><h2 class="ftr__title">QCMH</h2><ul>' +
+          '<li><a href="about.html">Giới thiệu QCMH</a></li>' +
           '<li><a href="deals.html">Khuyến mãi</a></li>' +
           '<li><a href="build-pc.html">Build PC</a></li>' +
           '<li><a href="compare.html">So sánh sản phẩm</a></li>' +
@@ -762,6 +763,37 @@
     });
   }
 
+  /* Nút về đầu trang: hiện khi đã kéo xuống khoảng một màn hình, nằm ngay trên nút chat */
+  function initToTop() {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'totop';
+    btn.hidden = true;
+    btn.setAttribute('aria-label', 'Về đầu trang');
+    btn.title = 'Về đầu trang';
+    btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>';
+    document.body.appendChild(btn);
+
+    let ticking = false;
+    function update() {
+      ticking = false;
+      btn.hidden = window.scrollY < window.innerHeight;
+    }
+    window.addEventListener('scroll', () => {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+
+    btn.addEventListener('click', () => {
+      const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' });
+      /* Đưa con trỏ bàn phím về đầu trang để bấm Tab tiếp từ trên xuống */
+      const main = document.getElementById('main');
+      if (main) main.focus({ preventScroll: true });
+    });
+  }
+
   function mount() {
     const head = $('#site-header');
     const foot = $('#site-footer');
@@ -773,6 +805,7 @@
     initSearch();
     initGlobalClicks();
     initNewsletter();
+    initToTop();
     updateBadges();
 
     const flash = read('mx_flash', '');

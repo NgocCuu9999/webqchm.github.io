@@ -916,3 +916,77 @@ a.slot__name:hover { color: var(--board); text-decoration: underline; }
   .slide--board:has(.slide__art.is-loaded) { background: #050505; }
   .slide--board .slide__art.is-loaded { left: auto; width: 64%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%); mask-image: linear-gradient(90deg, transparent, #000 22%); }
 }
+
+/* ---------- Trang Giới thiệu (pages/about.html) ---------- */
+.about-hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 32px; padding: 40px 44px; border-radius: var(--r-l); background: #141012; color: #fff; }
+.about-hero__kicker { color: var(--gold); font-weight: 700; letter-spacing: 0.06em; font-size: 14px; }
+.about-hero h1 { margin-top: 8px; font-size: clamp(28px, 3.4vw, 44px); font-weight: 800; font-stretch: 116%; line-height: 1.1; }
+.about-hero p { margin-top: 12px; max-width: 60ch; color: #ddd3d5; font-size: 16.5px; }
+.about-hero__acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.about-hero .about-hero__line, .about-cta .about-hero__line { color: #fff; border-color: rgba(255, 255, 255, 0.6); background: transparent; }
+.about-hero__logo { width: 170px; height: auto; }
+.about-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+.about-stats li { padding: 18px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-l); border-top: 4px solid #dc143c; }
+.about-stats b { display: block; font-size: 34px; font-weight: 800; font-variant-numeric: tabular-nums; color: #dc143c; }
+.about-stats span { color: var(--ink-2); }
+.about-two { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 14px; margin-top: 24px; }
+.about-story h2 { font-size: 20px; font-weight: 750; margin-bottom: 10px; }
+.about-story p + p { margin-top: 10px; }
+.about-h2 { margin: 32px 0 12px; }
+.about-promises { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.about-promises li, .about-team li { display: flex; flex-direction: column; gap: 6px; padding: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-l); }
+.about-promises .ic { width: 30px; height: 30px; color: #dc143c; }
+.about-promises span, .about-team span { color: var(--ink-2); font-size: 14.5px; }
+.about-note { margin-bottom: 12px; color: var(--ink-2); }
+.about-team { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.about-team li { align-items: flex-start; }
+.about-team__av { display: grid; place-items: center; width: 52px; height: 52px; margin-bottom: 4px; border-radius: 50%; background: #dc143c; color: #fff !important; font-size: 22px !important; font-weight: 800; }
+.about-team small { font-size: 13.5px; }
+.about-cta { margin-top: 32px; margin-bottom: 8px; padding: 32px 36px; border-radius: var(--r-l); background: linear-gradient(90deg, #8c0c26, #dc143c); color: #fff; }
+.about-cta h2 { font-size: 26px; font-weight: 800; }
+.about-cta p { margin-top: 6px; color: #fbe3e7; }
+/* Chỗ nhóm cần điền thông tin thật: nền vàng để dễ thấy, xoá thẻ mark khi đã điền */
+mark.todo { background: #fff1b8; color: #6b4a00; padding: 0 4px; border-radius: 3px; }
+@media (max-width: 960px) {
+  .about-stats, .about-promises, .about-team { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .about-two { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .about-hero { grid-template-columns: 1fr; padding: 28px 22px; }
+  .about-hero__logo { display: none; }
+}
+
+/* Sửa lỗi: nút trên banner không xuống dòng (bản tiếng Anh nút dài hơn, từng đè lên thanh chuyển slide) */
+.slide__acts .btn { white-space: nowrap; }
+@media (min-width: 641px) { .slide__acts { flex-wrap: nowrap; } }
+
+/* ---------- Nút về đầu trang (tạo trong js/app.js, hàm initToTop) ---------- */
+.totop { position: fixed; right: 23px; bottom: calc(82px + env(safe-area-inset-bottom)); z-index: 68; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 50%; background: #141012; color: #fff; cursor: pointer; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28); animation: totop-in 0.2s ease-out; }
+.totop[hidden] { display: none; }
+.totop svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.totop:hover { background: #dc143c; }
+.totop:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+@keyframes totop-in { from { opacity: 0; transform: translateY(8px); } }
+/* Khung chat đang mở thì ẩn nút để không đè lên khung */
+body:has(.u215.is-open) .totop { display: none; }
+@media (max-width: 640px) { .has-buybar .totop { bottom: calc(154px + env(safe-area-inset-bottom)); } }
+@media (prefers-reduced-motion: reduce) { .totop { animation: none; } }
+@media print { .totop { display: none !important; } }
+
+/* ---------- Tối ưu cho điện thoại, máy tính bảng cảm ứng ---------- */
+@media (max-width: 640px) {
+  /* iPhone tự phóng to trang khi bấm vào ô nhập có chữ nhỏ hơn 16px: giữ 16px để không bị phóng */
+  input:not([type="checkbox"]):not([type="radio"]), select, textarea { font-size: 16px !important; }
+}
+@media (pointer: coarse) {
+  /* Link trong chân trang và link "Xem tất cả" đủ cao để bấm bằng ngón tay (tối thiểu khoảng 40px) */
+  .ftr li a { display: inline-block; padding: 10px 0; }
+  .ftr li { margin: 0; }
+  a.link, .flash__more { display: inline-block; padding: 9px 0; }
+}
+/* Màn hình rất hẹp (320–400px): nút Bộ lọc và ô sắp xếp chia đều một hàng, không tràn */
+@media (max-width: 400px) {
+  .toolbar__right { width: 100%; }
+  .toolbar__right > * { flex: 1 1 0; min-width: 0; }
+  .toolbar select { width: 100%; }
+}

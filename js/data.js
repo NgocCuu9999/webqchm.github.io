@@ -14,7 +14,7 @@ MX.data = {
     hotline: '0963.202.697',
     hotlineHref: 'tel:0963202697',
     email: 'hotro@qcmh.linda.com',
-    hours: '8:30 – 21:00 mỗi ngày trừ thứ 2 đến Chủ Nhật',
+    hours: '8:30 – 21:00, từ thứ 2 đến Chủ nhật',
     showrooms: [
       { name: 'Showroom TP. Hồ Chí Minh', address: '12 Đường Nháp, Phường Mẫu, TP. Hồ Chí Minh', phone: '0963.202.697' },
       { name: 'Showroom Hà Nội', address: '34 Phố Ví Dụ, Phường Ngẫu Hứng, Hà Nội', phone: '0963.202.697' }

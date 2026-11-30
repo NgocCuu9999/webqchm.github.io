@@ -4,6 +4,17 @@
   const { $, $$, esc, money, cards, cat, catArt, icon, emptyState, fmtDate, param, warrantyOf } = MX;
   const D = MX.data;
 
+  /* Trang Giới thiệu: đếm số liệu từ data.js để luôn khớp khi thêm, bớt sản phẩm */
+  function initAbout() {
+    const nums = {
+      products: D.products.length,
+      categories: D.categories.length,
+      brands: new Set(D.products.map((p) => p.brand)).size,
+      showrooms: (D.store.showrooms || []).length
+    };
+    $$('[data-about]').forEach((el) => { el.textContent = nums[el.getAttribute('data-about')]; });
+  }
+
   function initWishlist() {
     const box = $('#wish-list');
     if (!box) return;
@@ -159,4 +170,5 @@
   initWarranty();
   initContact();
   initNews();
+  initAbout();
 })();
