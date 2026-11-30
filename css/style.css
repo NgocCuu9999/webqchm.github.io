@@ -250,6 +250,8 @@ select { background-color: var(--surface); color: var(--ink); }
 .nav a:hover { background: rgba(255, 255, 255, 0.14); border-bottom-color: rgba(255, 255, 255, 0.6); }
 .nav a[aria-current="page"] { border-bottom-color: var(--gold); }
 .nav a.is-hot { color: #ffe08a; }
+.nav a[href="products.html?group=ban-ghe"],
+.drawer__nav a[href="products.html?group=ban-ghe"] { font-family: Arial, sans-serif; }
 .nav a:focus-visible { outline-offset: -3px; }
 
 .drawer { width: min(340px, 88vw); height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: var(--surface); color: var(--ink); overscroll-behavior: contain; }
