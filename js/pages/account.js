@@ -249,7 +249,7 @@
           '<section class="box" aria-labelledby="acc-yours">' +
             '<div class="box__head"><h2 id="acc-yours">Của bạn trên trình duyệt này</h2></div>' +
             '<ul class="acc__links">' +
-              link('orders.html', 'box', 'Đơn hàng', MX.orders.list().length) +
+              link('orders.html', 'box', 'Đơn hàng', MX.orders.mine(me).length) +
               link('wishlist.html', 'heart', 'Sản phẩm yêu thích', MX.wish.list().length) +
               link('compare.html', 'swap', 'Bảng so sánh', MX.compare.list().length) +
               link('warranty.html#tra-cuu', 'shield', 'Tra cứu bảo hành') +

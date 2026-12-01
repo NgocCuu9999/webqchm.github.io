@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Đơn hàng của bạn – QCMH</title>
+  <title>Tra cứu đơn hàng – QCMH</title>
   <meta name="description" content="Xem lại và tra cứu đơn hàng đã đặt tại QCMH theo mã đơn hoặc số điện thoại.">
   <meta name="theme-color" content="#8c0c26">
   <link rel="icon" type="image/png" href="../img/file ảnh logo/FILE LOGO ĐEN/favicon.png">
@@ -18,23 +18,41 @@
   <div id="site-header"></div>
 
   <main id="main" tabindex="-1">
-    <nav class="crumbs wrap" aria-label="Đường dẫn"><ol><li><a href="index.html">Trang chủ</a></li><li aria-current="page">Đơn hàng</li></ol></nav>
+    <nav class="crumbs wrap" aria-label="Đường dẫn"><ol><li><a href="index.html">Trang chủ</a></li><li aria-current="page">Tra cứu đơn hàng</li></ol></nav>
 
     <header class="page-head wrap">
-      <h1>Đơn hàng của bạn</h1>
-      <p>Xem lại các đơn đã đặt, hoặc tìm theo mã đơn và số điện thoại.</p>
+      <h1 id="order-title">Tra cứu đơn hàng</h1>
+      <p id="order-lead">Nhập mã đơn hàng để xem tình trạng đơn. Không nhớ mã? Đăng nhập để xem tất cả đơn hàng của bạn.</p>
     </header>
 
     <div class="wrap stack">
       <p class="note note--ok" id="order-note" hidden></p>
 
-      <div class="toolbar" id="order-tools" hidden>
-        <form class="lookup lookup--grow" id="order-search" role="search">
-          <div class="field">
-            <label for="order-q">Tìm đơn hàng</label>
-            <input id="order-q" name="q" type="search" autocomplete="off" spellcheck="false" placeholder="Mã đơn hoặc số điện thoại, ví dụ MX261113-AB12…">
+      <div class="order-find">
+        <section class="box" aria-labelledby="lookup-title"><div class="box__body">
+          <h2 class="legend" id="lookup-title">Tra cứu bằng mã đơn hàng</h2>
+          <form class="lookup" id="order-search" role="search" novalidate>
+            <div class="field">
+              <label for="order-q" id="order-q-label">Mã đơn hàng</label>
+              <input id="order-q" name="q" type="search" autocomplete="off" spellcheck="false" required aria-describedby="order-err" placeholder="Ví dụ MX261113-AB12…">
+            </div>
+            <button class="btn btn--board" type="submit">Tra cứu</button>
+          </form>
+          <p class="field__err mt-s" id="order-err" role="alert" hidden></p>
+          <p class="hint mt-s">Mã đơn hàng có trong tin nhắn xác nhận sau khi đặt hàng thành công.</p>
+        </div></section>
+
+        <section class="box order-login" id="order-login" aria-labelledby="login-title" hidden><div class="box__body">
+          <h2 class="legend" id="login-title">Không nhớ mã đơn hàng?</h2>
+          <p>Đăng nhập để xem tất cả đơn hàng đã đặt bằng tài khoản, số điện thoại hoặc email của bạn.</p>
+          <div class="order-login__btns">
+            <a class="btn btn--board" href="account.html?next=orders.html">Đăng nhập</a>
+            <a class="btn btn--line" href="account.html?tab=dang-ky&amp;next=orders.html">Đăng ký</a>
           </div>
-        </form>
+        </div></section>
+      </div>
+
+      <div class="toolbar" id="order-tools" hidden>
         <p class="toolbar__count" id="order-count" aria-live="polite"></p>
         <button class="btn btn--line" type="button" id="order-clear">Xoá lịch sử đơn hàng</button>
       </div>

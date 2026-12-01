@@ -125,7 +125,25 @@
   const orders = {
     list() { return read('mx_orders', []); },
     add(order) { const all = orders.list(); all.unshift(order); write('mx_orders', all); },
-    clear() { write('mx_orders', []); }
+    clear() { write('mx_orders', []); },
+    // Tra đúng 1 đơn theo mã (không phân biệt hoa thường, bỏ khoảng trắng)
+    find(code) {
+      const c = String(code || '').trim().toUpperCase().replace(/\s/g, '');
+      return c ? orders.list().find((o) => String(o.code).toUpperCase() === c) || null : null;
+    },
+    // Đơn của một tài khoản: đặt khi đăng nhập, hoặc trùng số điện thoại / email
+    mine(user) {
+      if (!user) return [];
+      const d = (s) => String(s || '').replace(/\D/g, '');
+      const p = d(user.phone), e = String(user.email || '').toLowerCase();
+      return orders.list().filter((o) => o.userId === user.id ||
+        (p && d(o.customer && o.customer.phone) === p) ||
+        (e && String((o.customer && o.customer.email) || '').toLowerCase() === e));
+    },
+    removeMine(user) {
+      const codes = new Set(orders.mine(user).map((o) => o.code));
+      write('mx_orders', orders.list().filter((o) => !codes.has(o.code)));
+    }
   };
 
   const COMPARE_MAX = 4;
@@ -146,6 +164,19 @@
       return 'added';
     }
   };
+
+  // Nạp dữ liệu demo (D.demo trong data.js) MỘT lần: đơn hàng mẫu + tài khoản demo.
+  // Không ghi đè đơn / tài khoản đã có; xoá Local Storage để nạp lại.
+  (function seedDemo() {
+    if (!D.demo || read('mx_demo_seeded', false)) return;
+    const have = orders.list();
+    const add = D.demo.orders.filter((o) => !have.some((x) => x.code === o.code));
+    write('mx_orders', have.concat(add).sort((a, b) => String(b.date).localeCompare(String(a.date))));
+    const users = read('mx_users', []);
+    const addU = D.demo.users.filter((u) => !users.some((x) => x.id === u.id || x.email === u.email || x.phone === u.phone));
+    write('mx_users', users.concat(addU));
+    write('mx_demo_seeded', true);
+  })();
 
   const account = {
     users() { return read('mx_users', []); },
@@ -504,7 +535,7 @@
         '<p>© ' + new Date().getFullYear() + ' <span translate="no">QCMH</span>. Website mẫu phục vụ học tập: giá, tồn kho, địa chỉ và số điện thoại là dữ liệu minh hoạ.</p>' +
         '<p>Đơn hàng và giỏ hàng chỉ lưu trên trình duyệt của bạn.</p>' +
         '<p>Giá quy đổi theo tỷ giá tham khảo ngày <time datetime="' + D.exchangeRates.date + '">' +
-          fmtDate(D.exchangeRates.date + 'T12:00:00') + '</time> · <a href="https://www.exchangerate-api.com">ExchangeRate-API</a></p>' +
+          fmtDate(D.exchangeRates.date + 'T12:00:00') + '</time> · <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener noreferrer">ExchangeRate-API</a></p>' +
       '</div>' +
     '</footer>' +
     '<a class="cmp-pill" href="compare.html" data-compare-link hidden>' + icon('swap') + '<span>So sánh</span><b class="badge" data-compare-count></b></a>' +

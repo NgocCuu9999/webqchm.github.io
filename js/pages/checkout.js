@@ -85,6 +85,7 @@
 
     MX.orders.add({
       code: code,
+      userId: me ? me.id : '',
       date: now.toISOString(),
       status: 'Đã tiếp nhận',
       items: t.items.map((it) => ({ id: it.p.id, name: it.p.name, price: it.p.price, qty: it.qty })),

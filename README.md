@@ -40,6 +40,17 @@ webcuoiki/
 │       └── pages.js (yêu thích, bảo hành, liên hệ, tin tức)
 ```
 
+## Dữ liệu demo tra cứu đơn hàng
+
+Lần đầu mở web, 3 đơn hàng mẫu và 1 tài khoản demo được tự nạp vào trình duyệt (khai báo ở `js/data.js`, mục `demo`).
+
+| Thử gì | Cách làm |
+|---|---|
+| Tra cứu khi chưa đăng nhập | Vào **Tra cứu đơn hàng**, nhập `MX261120-QC03` (hoặc `MX261125-QC01`, `MX261128-QC02`) → thấy đơn, tên và số điện thoại bị che |
+| Xem tất cả đơn của mình | Đăng nhập `demo@qcmh.vn` (hoặc `0909 123 456`), mật khẩu `demo123` → thấy 2 đơn QC01, QC02; không thấy QC03 của khách khác |
+
+Muốn nạp lại dữ liệu demo: F12 → Application → Local Storage → Clear, rồi tải lại trang.
+
 ## Thay database bằng gì?
 
 | Dữ liệu | Nằm ở đâu |

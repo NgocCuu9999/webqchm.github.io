@@ -685,6 +685,14 @@ select { background-color: var(--surface); color: var(--ink); }
 
 .order { margin-bottom: 16px; }
 .order.is-new { border-color: var(--ok); box-shadow: 0 0 0 1px var(--ok); }
+/* Tra cứu đơn hàng: khung nhập mã + khung đăng nhập nằm cạnh nhau */
+.order-find { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.order-find > .box:only-child, .order-find > .box:first-child:has(+ [hidden]) { grid-column: 1 / -1; }
+.order-login p { color: var(--ink-2); }
+.order-login__btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.order__mask { display: flex; gap: 6px; align-items: center; padding: 10px 20px 14px; }
+.mt-s { margin-top: 8px; }
+@media (max-width: 760px) { .order-find { grid-template-columns: 1fr; } }
 .order__head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; padding: 14px 20px; border-bottom: 1px solid var(--line); }
 .order__code { font-family: var(--mono); font-weight: 700; font-size: 16px; }
 .order__status { margin-left: auto; padding: 3px 10px; border-radius: var(--r-s); background: #e3f3ea; color: var(--ok); font-weight: 700; font-size: 13.5px; }

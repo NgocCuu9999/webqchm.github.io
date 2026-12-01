@@ -542,5 +542,57 @@ MX.data = {
     { q: 'Có xuất hoá đơn VAT cho công ty không?', a: 'Có. Hãy ghi thông tin xuất hoá đơn vào ô ghi chú khi đặt hàng. Hoá đơn điện tử được gửi qua email trong 24 giờ sau khi giao hàng.' }
   ],
 
-  provinces: ['An Giang', 'Bắc Ninh', 'Cà Mau', 'Cao Bằng', 'Cần Thơ', 'Đà Nẵng', 'Đắk Lắk', 'Điện Biên', 'Đồng Nai', 'Đồng Tháp', 'Gia Lai', 'Hà Nội', 'Hà Tĩnh', 'Hải Phòng', 'TP. Hồ Chí Minh', 'Huế', 'Hưng Yên', 'Khánh Hòa', 'Lai Châu', 'Lạng Sơn', 'Lào Cai', 'Lâm Đồng', 'Nghệ An', 'Ninh Bình', 'Phú Thọ', 'Quảng Ngãi', 'Quảng Ninh', 'Quảng Trị', 'Sơn La', 'Tây Ninh', 'Thái Nguyên', 'Thanh Hóa', 'Tuyên Quang', 'Vĩnh Long']
+  provinces: ['An Giang', 'Bắc Ninh', 'Cà Mau', 'Cao Bằng', 'Cần Thơ', 'Đà Nẵng', 'Đắk Lắk', 'Điện Biên', 'Đồng Nai', 'Đồng Tháp', 'Gia Lai', 'Hà Nội', 'Hà Tĩnh', 'Hải Phòng', 'TP. Hồ Chí Minh', 'Huế', 'Hưng Yên', 'Khánh Hòa', 'Lai Châu', 'Lạng Sơn', 'Lào Cai', 'Lâm Đồng', 'Nghệ An', 'Ninh Bình', 'Phú Thọ', 'Quảng Ngãi', 'Quảng Ninh', 'Quảng Trị', 'Sơn La', 'Tây Ninh', 'Thái Nguyên', 'Thanh Hóa', 'Tuyên Quang', 'Vĩnh Long'],
+
+  // ================================================================
+  //  DỮ LIỆU DEMO cho trang Tra cứu đơn hàng
+  //  Tự nạp vào localStorage ở lần mở web đầu tiên (js/app.js, seedDemo).
+  //  Tài khoản demo: demo@qcmh.vn (hoặc 0909 123 456) / mật khẩu demo123
+  //    MX261125-QC01  đơn của tài khoản demo (đặt khi đã đăng nhập)
+  //    MX261128-QC02  đơn của tài khoản demo (đặt bằng SĐT, chưa đăng nhập)
+  //    MX261120-QC03  đơn của khách khác: chỉ tra được bằng mã, thông tin bị che
+  //  Muốn nạp lại: F12 → Application → Local Storage → Clear, rồi tải lại trang.
+  // ================================================================
+  demo: {
+    users: [
+      { id: 'u-demo', name: 'Nguyễn Văn Demo', phone: '0909123456', email: 'demo@qcmh.vn', province: 'TP. Hồ Chí Minh',
+        address: '25 Nguyễn Thị Minh Khai, phường Bến Thành', salt: 'demo-qcmh',
+        pass: 'sha256:0b800d53bffae7da351bcf9b492a00c0cfcfbec80095dd214a85d1d788abea7f', created: '2026-11-20T09:00:00.000Z' }
+    ],
+    orders: [
+      {
+        code: 'MX261125-QC01', userId: 'u-demo', date: '2026-11-25T03:15:00.000Z', status: 'Đang giao hàng',
+        items: [
+          { id: 'cpu-i5-14400f', name: 'Intel Core i5-14400F', price: 3690000, qty: 1 },
+          { id: 'vga-arc-b580', name: 'ASRock Intel Arc B580 Challenger 12GB OC', price: 7290000, qty: 1 }
+        ],
+        subtotal: 10980000, discount: 549000, voucher: 'LINHKIEN5', ship: 0,
+        shipLabel: 'Giao tiêu chuẩn', payLabel: 'Chuyển khoản ngân hàng', total: 10431000,
+        customer: { name: 'Nguyễn Văn Demo', phone: '0909 123 456', email: 'demo@qcmh.vn', province: 'TP. Hồ Chí Minh',
+          address: '25 Nguyễn Thị Minh Khai, phường Bến Thành', note: '' }
+      },
+      {
+        code: 'MX261128-QC02', userId: '', date: '2026-11-28T11:40:00.000Z', status: 'Đã tiếp nhận',
+        items: [
+          { id: 'mon-aoc-24g4', name: 'Màn hình AOC 24G4 23.8 inch FHD IPS 180Hz', price: 3290000, qty: 1 },
+          { id: 'mouse-g102', name: 'Chuột Logitech G102 Lightsync', price: 390000, qty: 1 }
+        ],
+        subtotal: 3680000, discount: 100000, voucher: 'QCMH100', ship: 0,
+        shipLabel: 'Giao tiêu chuẩn', payLabel: 'Thanh toán khi nhận hàng', total: 3580000,
+        customer: { name: 'Nguyễn Văn Demo', phone: '0909 123 456', email: '', province: 'TP. Hồ Chí Minh',
+          address: '25 Nguyễn Thị Minh Khai, phường Bến Thành', note: 'Gọi trước khi giao' }
+      },
+      {
+        code: 'MX261120-QC03', userId: '', date: '2026-11-20T07:05:00.000Z', status: 'Đã giao thành công',
+        items: [
+          { id: 'chair-mesh-s', name: 'Ghế lưới văn phòng QCMH Mesh S', price: 1290000, qty: 1 },
+          { id: 'desk-z120', name: 'Bàn gaming chân chữ Z QCMH Z120', price: 1490000, qty: 1 }
+        ],
+        subtotal: 2780000, discount: 278000, voucher: 'GOCMAY10', ship: 0,
+        shipLabel: 'Nhận tại showroom', payLabel: 'Thanh toán khi nhận hàng', total: 2502000,
+        customer: { name: 'Trần Thị Mai', phone: '0938 765 432', email: 'mai.tran@example.com', province: 'Bình Dương',
+          address: '', note: '' }
+      }
+    ]
+  }
 };
