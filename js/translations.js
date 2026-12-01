@@ -549,6 +549,8 @@ window.MX.translations = {
   "Đăng ký nhận tin": ["Subscribe","購読する","订阅"],
   ". Website mẫu phục vụ học tập: giá, tồn kho, địa chỉ và số điện thoại là dữ liệu minh hoạ.": [". Educational demo. Prices, stock, addresses and phone numbers are examples.","。学習用デモサイトです。価格、在庫、住所、電話番号はサンプルです。","。本网站为教学演示，价格、库存、地址和电话号码均为示例。"],
   "Đơn hàng và giỏ hàng chỉ lưu trên trình duyệt của bạn.": ["Orders and carts are stored only in your browser.","注文とカートはお使いのブラウザ内にのみ保存されます。","订单和购物车仅保存在当前浏览器中。"],
+  "Thông tin nhóm thực hiện:": ["Project team information:", "制作チーム情報：", "项目团队信息："],
+  "Portfolio Nhóm 5": ["Group 5 Portfolio", "グループ5 ポートフォリオ", "第5组作品集"],
   "Huỷ": ["Cancel","キャンセル","取消"],
   "Xác nhận": ["Confirm","確認","确认"],
   "giờ": ["hours","時間","时"],

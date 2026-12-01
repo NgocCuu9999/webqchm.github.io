@@ -339,6 +339,7 @@ select { background-color: var(--surface); color: var(--ink); }
 .ftr__msg.is-err { color: #ffc9bf; }
 .ftr__msg.is-ok { color: var(--gold); }
 .ftr__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding-block: 18px calc(18px + env(safe-area-inset-bottom)); border-top: 1px solid rgba(255, 255, 255, 0.16); font-size: 13px; color: #b3b3b3; }
+.ftr__bottom a:hover { color: #fff; }
 
 .tray { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1px; padding: 1px; }
 .tray--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }

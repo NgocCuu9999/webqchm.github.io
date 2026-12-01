@@ -497,6 +497,7 @@
         '<div class="ftr__brand">' +
           '<a class="logo" href="index.html" translate="no" aria-label="QCMH, về trang chủ">' + LOGO + '</a>' +
           '<p>' + esc(s.slogan) + '. Linh kiện chính hãng, bảo hành rõ ràng, lắp ráp tận nơi.</p>' +
+          '<p class="ftr__contact">' + icon('user') + '<span>Thông tin nhóm thực hiện: <a href="https://ngoccuu9999.github.io/portfolionhom5.github.io/" target="_blank" rel="noopener noreferrer">Portfolio Nhóm 5</a></span></p>' +
           '<p class="ftr__contact">' + icon('phone') + '<a href="' + s.hotlineHref + '" translate="no">' + s.hotline + '</a></p>' +
           '<p class="ftr__contact">' + icon('mail') + '<a href="mailto:' + s.email + '" translate="no">' + s.email + '</a></p>' +
           '<p class="ftr__contact">' + icon('clock') + '<span>' + s.hours + '</span></p>' +
