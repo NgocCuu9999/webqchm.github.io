@@ -373,22 +373,22 @@
   const LOGO = '<img class="logo__img" src="../img/file ảnh logo/FILE LOGO ĐEN/logo-full.png" alt="" width="447" height="112">';
 
   const NAV = [
-    { href: 'deals.html', label: 'Khuyến mãi', hot: true },
-    { href: 'products.html?tag=new', label: 'Hàng mới về' },
-    { href: 'build-pc.html', label: 'Build PC' },
+    { href: 'deals.html', label: 'Khuyến mãi', hot: true, shortcut: 'tag' },
+    { href: 'products.html?tag=new', label: 'Hàng mới về', shortcut: 'box' },
+    { href: 'build-pc.html', label: 'Build PC', shortcut: 'wrench' },
     { href: 'products.html?cat=cpu', label: 'CPU' },
     { href: 'products.html?cat=vga', label: 'Card màn hình' },
     { href: 'products.html?cat=monitor', label: 'Màn hình' },
     { href: 'products.html?group=ban-ghe', label: 'Bàn & ghế' },
-    { href: 'warranty.html', label: 'Bảo hành' },
-    { href: 'news.html', label: 'Tin tức' },
-    { href: 'contact.html', label: 'Liên hệ' }
+    { href: 'warranty.html', label: 'Bảo hành', support: true },
+    { href: 'news.html', label: 'Tin tức', support: true },
+    { href: 'contact.html', label: 'Liên hệ', support: true }
   ];
 
   function megaHtml() {
     return catGroups().map((g) =>
       '<div class="mega__col"><p class="mega__title">' + esc(g.name) + '</p><ul>' +
-      g.items.map((c) => '<li><a href="products.html?cat=' + c.id + '">' + catArt(c.id, 'mega__art') + '<span>' + esc(c.name) + '</span></a></li>').join('') +
+      g.items.map((c, i) => '<li style="--i:' + i + '"><a href="products.html?cat=' + c.id + '">' + catArt(c.id, 'mega__art') + '<span>' + esc(c.name) + '</span></a></li>').join('') +
       '</ul></div>').join('');
   }
 
@@ -416,7 +416,7 @@
       '<a class="logo" href="index.html" translate="no" aria-label="QCMH, về trang chủ">' + LOGO + '</a>' +
       '<div class="cat">' +
         '<button class="cat__btn" type="button" aria-expanded="false" aria-controls="mega">' + icon('grid') + '<span>Danh mục</span>' + icon('down', 'ic--sm') + '</button>' +
-        '<div class="mega" id="mega" hidden>' + megaHtml() + '</div>' +
+        '<div class="mega" id="mega" inert>' + megaHtml() + '</div>' +
       '</div>' +
       '<form class="search" action="products.html" method="get" role="search">' +
         '<label class="sr" for="q">Tìm sản phẩm</label>' +
@@ -436,14 +436,24 @@
     '<dialog class="drawer" id="drawer" aria-label="Menu">' +
       '<div class="drawer__head"><span class="logo" translate="no">' + LOGO + '<span class="sr">QCMH</span></span>' +
         '<button class="iconbtn" type="button" aria-label="Đóng menu" data-close-dialog>' + icon('x') + '</button></div>' +
-      '<div class="drawer__body">' +
-        '<ul class="drawer__nav">' + NAV.map((n) => '<li><a href="' + n.href + '"' + (n.hot ? ' class="is-hot"' : '') + '>' + n.label + '</a></li>').join('') +
-          '<li><a href="account.html">' + (me ? 'Tài khoản của ' + meLabel : 'Đăng nhập, đăng ký') + '</a></li>' +
-          '<li><a href="compare.html">So sánh sản phẩm</a></li>' +
-          '<li><a href="orders.html">Tra cứu đơn hàng</a></li></ul>' +
-        catGroups().map((g) => '<p class="drawer__title">' + esc(g.name) + '</p><ul class="drawer__cats">' +
-          g.items.map((c) => '<li><a href="products.html?cat=' + c.id + '">' + esc(c.name) + '</a></li>').join('') + '</ul>').join('') +
-      '</div>' +
+      '<nav class="drawer__body" aria-label="Điều hướng chính">' +
+        '<section><div class="drawer__heading"><h2>Danh mục</h2><a href="products.html">Xem tất cả sản phẩm</a></div>' +
+          '<div class="drawer__groups">' + catGroups().map((g) =>
+            '<details name="drawer-categories"><summary>' + catArt(g.items[0].id, 'drawer__art') +
+              '<span>' + esc(g.name) + '</span>' + icon('down', 'drawer__chevron') + '</summary>' +
+              '<ul class="drawer__cats">' + g.items.map((c) =>
+                '<li><a href="products.html?cat=' + c.id + '">' + esc(c.name) + '</a></li>').join('') + '</ul>' +
+              '<a class="drawer__all" href="products.html?group=' + g.slug + '">Xem tất cả ' + esc(g.name.toLowerCase()) + '</a></details>'
+          ).join('') + '</div></section>' +
+        '<div class="drawer__shortcuts">' + NAV.filter((n) => n.shortcut).map((n) =>
+          '<a href="' + n.href + '">' + icon(n.shortcut) + '<span>' + n.label + '</span></a>').join('') + '</div>' +
+        '<section><h2>Tài khoản</h2><div class="drawer__account">' +
+          '<a href="account.html">' + icon('user') + '<span>' + (me ? 'Tài khoản của ' + meLabel : 'Đăng nhập, đăng ký') + '</span></a>' +
+          '<a href="orders.html">' + icon('truck') + '<span>Tra cứu đơn hàng</span></a>' +
+          '<a href="compare.html">' + icon('swap') + '<span>So sánh sản phẩm</span></a></div></section>' +
+        '<section><h2>Hỗ trợ</h2><div class="drawer__support">' + NAV.filter((n) => n.support).map((n) =>
+          '<a href="' + n.href + '">' + n.label + '</a>').join('') + '</div></section>' +
+      '</nav>' +
     '</dialog>';
   }
 
@@ -671,15 +681,14 @@
     const btn = $('.cat__btn');
     const panel = $('#mega');
     if (!btn) return;
-    const close = () => { panel.hidden = true; btn.setAttribute('aria-expanded', 'false'); };
-    btn.addEventListener('click', () => {
-      const open = panel.hidden;
-      panel.hidden = !open;
+    const setOpen = (open) => {
+      panel.inert = !open;
       btn.setAttribute('aria-expanded', String(open));
-    });
-    document.addEventListener('click', (e) => { if (!e.target.closest('.cat')) close(); });
+    };
+    btn.addEventListener('click', () => setOpen(panel.inert));
+    document.addEventListener('click', (e) => { if (!panel.inert && !e.target.closest('.cat')) setOpen(false); });
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !panel.hidden) { close(); btn.focus(); }
+      if (e.key === 'Escape' && !panel.inert) { setOpen(false); btn.focus(); }
     });
   }
 

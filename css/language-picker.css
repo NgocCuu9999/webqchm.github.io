@@ -8,8 +8,8 @@
   --ux-accent: var(--navc-deep);
   --ux-shadow: rgba(40, 30, 80, .14);
   --ux-shadow-strong: rgba(40, 30, 80, .3);
-  --ux-ease: cubic-bezier(.2, .8, .2, 1);
-  --ux-spring: cubic-bezier(.34, 1.45, .64, 1);
+  --ux-ease: var(--dropdown-ease);
+  --ux-spring: var(--dropdown-spring);
   /* Nút nằm trên thanh topbar đỏ đậm (--navc-deep) ở cả hai chế độ sáng/tối,
      nên màu nút cố định theo nền đỏ đó; chỉ khung danh sách đổi theo chế độ. */
   --u448-on-bar: #fff;
