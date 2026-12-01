@@ -81,7 +81,14 @@ s { color: var(--ink-3); }
 .pt-l { padding-top: 32px; }
 .skip { position: absolute; left: 12px; top: -60px; z-index: 100; padding: 10px 16px; background: var(--gold); color: var(--ink); font-weight: 700; border-radius: var(--r-m); text-decoration: none; }
 .skip:focus { top: 12px; }
-main { display: block; min-height: 50vh; padding-bottom: 48px; }
+main { display: block; min-height: 100vh; padding-bottom: 48px; }
+/* Giữ sẵn chỗ cho header mà app.js chèn vào sau khi tải trang,
+   để nội dung không bị đẩy xuống (giảm Cumulative Layout Shift) */
+#site-header { display: block; height: 151px; }
+@media (max-width: 640px) { #site-header { height: 195px; } }
+/* Đường dẫn và dòng mô tả do JS điền sau: giữ sẵn một dòng */
+.crumbs ol:empty::before { content: "\00a0"; }
+#page-lead:empty::before { content: "\00a0\A\00a0"; white-space: pre; }
 main:focus { outline: none; }
 
 .ic { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
